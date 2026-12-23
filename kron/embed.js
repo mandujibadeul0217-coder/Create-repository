@@ -297,7 +297,7 @@ function compare(near){
  $("less").innerHTML='<thead><tr><th>금액</th><th class="num">크론석</th><th class="num">1만 원당</th></tr></thead><tbody>'+ws.map(function(w){var x=sol.solve(w);
   return'<tr data-w="'+w+'"'+(w===st.won?' class="on"':"")+'><td>'+man(w)+(near&&w===near.won?'<span class="tag">추천</span>':"")+'</td><td class="num">'+fmt(x.total)+'</td><td class="num"><b>'+fmt(x.rate*1e4)+'</b></td></tr>'}).join("")+"</tbody>";
 }
-function totalRow(cost,gain){return'<li class="total"><span>합계</span><span class="num">'+cost+'</span><span class="num gain">'+gain+'</span></li>'}
+function totalRow(cost,gain,name){return'<li class="total"><span>'+(name||"합계")+'</span><span class="num">'+cost+'</span><span class="num gain">'+gain+'</span></li>'}
 function result(){
  if(st.won<1000)$("cmp").hidden=true;
  if(st.won<1000&&!st.own){$("result").innerHTML='<p class="note">1,000원 이상 입력하면 구매 목록이 나옵니다.</p>';return}
@@ -308,7 +308,7 @@ function result(){
  var boxes=function(need){return r.cash.filter(function(i){return!!i.o.need===need}).map(boxRow).join("")};
  var buy=function(a){return a.map(itemRow).join("")};
  var s1=boxes(false),had=hadRows(false),hadItems=hadRows(true),s2=buy(r.first),s3=boxes(true),s4=buy(r.items),sum=function(a,need,f){return a.reduce(function(t,i){return t+(!!i.o.need===need?i.o[f]*i.n:0)},0)},k=0,no=function(t){k++;return k+". "+t};
- h+=(s1||had?step(no("펄 충전"),"이미 샀으면 체크",(s1?s1+totalRow(man(sum(r.cash,false,"price")),"+"+fmt(sum(r.cash,false,"pearls"))+"펄"):"")+had):"")
+ h+=(s1||had?step(no("펄 충전"),"이미 샀으면 체크",(s1?s1+totalRow(man(sum(r.cash,false,"price")),"+"+fmt(sum(r.cash,false,"pearls"))+"펄",s3?"먼저 충전":"합계")+(s3?'<li class="next"><span>3번에서 추가 충전 <small class="dim">Step1을 산 뒤 열림</small></span><span class="num">'+man(sum(r.cash,true,"price"))+'</span><span class="num gain dim">+'+fmt(sum(r.cash,true,"pearls"))+'펄</span></li>'+totalRow(man(r.spent),"+"+fmt(r.pearls-st.own)+"펄","전체 충전"):""):"")+had):"")
   +(s2?step(no("먼저 구매"),"쿠폰·조건 상품",s2):"")
   +(s3?step(no("추가 충전"),"Step1을 산 뒤 열림",s3):"")
   +(s4||hadItems?step(no("크론석 구매"),"이미 샀으면 체크",(s4?s4+totalRow(fmt(cost(r.items))+"펄","크론석 "+fmt(r.items.reduce(function(t,i){return t+i.o.cron*i.n},0))):"")+hadItems):"");
