@@ -137,8 +137,11 @@ ul.buy li:not(.total):has(input,.nock)>.gain{padding-left:26px}
 <div class="quick" id="q"></div>
 <div class="opt">
 <label class="row"><span>가진 펄</span><input type="number" id="own" min="0" max="50000" step="1" placeholder="0"></label>
+<label class="row"><span>가진 의상 쿠폰 50%</span><select id="c50"><option>0</option><option>1</option></select></label>
+<label class="row"><span>가진 할인 쿠폰 40%</span><select id="c40"><option>0</option><option>1</option></select></label>
 <label class="row"><span>가진 할인 쿠폰 30%</span><select id="c30"><option>0</option><option>1</option><option>2</option></select></label>
 <label class="row"><span>가진 할인 쿠폰 20%</span><select id="c20"><option>0</option><option>1</option><option>2</option></select></label>
+<label class="row"><span>가진 할인 쿠폰 10%</span><select id="c10"><option>0</option><option>1</option><option>2</option></select></label>
 <label class="row"><span>매일 접속 가능 <span class="dim">(크론석의 축복)</span></span><input type="checkbox" id="daily" checked></label>
 <label class="row"><span>신규·복귀 모험가</span><input type="checkbox" id="newbie"></label>
 </div>
@@ -167,13 +170,13 @@ var man=function(w){return w>=10000&&w%10000===0?fmt(w/10000)+"만 원":fmt(w)+"
 var silver=function(c){var e=c*VAL.silver/1e8;return(e>=100?fmt(e):e.toFixed(1))+"억"};
 var md=function(d){return d?(+d.slice(5,7))+"/"+(+d.slice(8,10)):"상시"};
 var today=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
-var SHOP,VAL,st={won:100000,own:0,c30:0,c20:0,daily:true,newbie:false,bought:{}};
+var SHOP,VAL,st={won:100000,own:0,c50:0,c40:0,c30:0,c20:0,c10:0,daily:true,newbie:false,bought:{}};
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 var list,sol;
 function rebuild(){
  list=Kron.offers(SHOP,VAL,today,{daily:st.daily,newbie:st.newbie,bought:st.bought});
- sol=Kron.solver(list,{pearls:st.own,coupons:{30:st.c30,20:st.c20}});
+ sol=Kron.solver(list,{pearls:st.own,coupons:{40:st.c40,30:st.c30,20:st.c20,10:st.c10,outfit:st.c50}});
 }
 function key(o){return o.name+"|"+o.date}
 /* 구매 목록 한 줄. 구매 횟수가 정해진 상품은 '이미 구매' 체크칸을 붙인다 */
@@ -182,7 +185,7 @@ function row(i,extra,cost,gain){
  return'<li><span>'+(o.regular||o.limit>99?'<span class="nock"></span>'+name:'<label><input type="checkbox" data-buy="'+esc(key(o))+'" data-n="'+i.n+'" aria-label="'+esc(o.name)+' 이미 구매">'+name+'</label>')+extra+'</span><span class="num">'+cost+'</span><span class="num gain dim">'+gain+'</span></li>';
 }
 function boxRow(i){return row(i,couponText(i.o)+(i.o.cron?'<span class="tag">크론석 '+fmt(i.o.cron)+'</span>':''),man(i.o.price*i.n),"+"+fmt(i.o.pearls*i.n)+"펄")}
-function itemRow(i,up){return row(i,(up&&i.o===sol.base?'<span class="tag">'+fmt(up.won-st.won)+'원 보태면 더 좋음</span>':"")+(i.rate?'<span class="tag">'+i.rate+'% 쿠폰 사용</span>':"")+couponText(i.o),fmt(i.cost)+"펄","크론석 "+fmt(i.o.cron*i.n))}
+function itemRow(i,up){return row(i,(up&&i.o===sol.base?'<span class="tag">'+fmt(up.won-st.won)+'원 보태면 더 좋음</span>':"")+(i.rate?'<span class="tag">'+(i.outfit?'의상 ':'')+i.rate+'% 쿠폰 사용</span>':"")+couponText(i.o),fmt(i.cost)+"펄","크론석 "+fmt(i.o.cron*i.n))}
 function hadRows(pearl){
  return list.filter(function(o){return(o.cur==="펄")===pearl&&o.left<o.limit}).map(function(o){
   var n=o.limit-o.left,k=esc(key(o)),rate=Object.keys(o.coupon||{})[0];
@@ -259,7 +262,7 @@ function log(){
 }
 function basis(){
  var pass=VAL.unit["데일리 스페셜 패스"];
- $("basis").innerHTML=["크론석이 아닌 아이템은 0으로 계산","크론석 1개 = 은화 "+fmt(VAL.silver/1e4)+"만","확률 상자는 공식 확률표로 구한 평균 크론석 (낱개 기준 대장장이의 공방 상자 "+fmt(VAL.unit["대장장이의 공방 상자"][0])+"개, 황금빛 보화 상자 "+fmt(VAL.unit["황금빛 보화 상자"][0])+"개)","프리미엄 의상 선택 상자 1개 = 크론석 993개","크론석의 축복 = 하루 300개, 기간 내내 매일 접속했을 때","데일리 스페셜 패스 = "+fmt(pass[0])+"개 ("+pass[1]+")","1만 원당 크론석은 실제로 쓰는 돈 기준. 1,000원 낱개 상자는 추천하지 않음","상시 펄 상자는 1만 원 165펄, 5만 원 860펄, 10만 원 1,760펄로 계산하고 구매 횟수 제한은 없다고 봄","할인 쿠폰은 판매가에 한 번 더 적용, 상품 1회 구매에 1장. 유효기간이 짧아 받은 날 쓰는 것으로 계산","주간 제한 상품은 이번 주 횟수까지만 계산","펄 상점 공지는 매주 수요일 오전 9시, 오후 1시쯤 확인해 갱신"].map(function(x){return"<li>"+x+"</li>"}).join("");
+ $("basis").innerHTML=["크론석이 아닌 아이템은 0으로 계산","크론석 1개 = 은화 "+fmt(VAL.silver/1e4)+"만","확률 상자는 공식 확률표로 구한 평균 크론석 (낱개 기준 대장장이의 공방 상자 "+fmt(VAL.unit["대장장이의 공방 상자"][0])+"개, 황금빛 보화 상자 "+fmt(VAL.unit["황금빛 보화 상자"][0])+"개)","프리미엄 의상 선택 상자 1개 = 크론석 993개","크론석의 축복 = 하루 300개, 기간 내내 매일 접속했을 때","데일리 스페셜 패스 = "+fmt(pass[0])+"개 ("+pass[1]+")","1만 원당 크론석은 실제로 쓰는 돈 기준. 1,000원 낱개 상자는 추천하지 않음","상시 펄 상자는 1만 원 165펄, 5만 원 860펄, 10만 원 1,760펄로 계산하고 구매 횟수 제한은 없다고 봄","할인 쿠폰은 판매가에 한 번 더 적용, 상품 1회 구매에 1장. 유효기간이 짧아 받은 날 쓰는 것으로 계산","의상 50% 쿠폰은 기본상품이 모두 의상인 상품에만 적용. 프레스티지 의상 패키지는 적용 확인, 나머지 의상 묶음은 같다고 보고 계산","주간 제한 상품은 이번 주 횟수까지만 계산","펄 상점 공지는 매주 수요일 오전 9시, 오후 1시쯤 확인해 갱신"].map(function(x){return"<li>"+x+"</li>"}).join("");
 }
 function setBought(k,n){
  var o=list.filter(function(x){return key(x)===k})[0];
@@ -278,9 +281,9 @@ function start(shop,val){
  $("q").addEventListener("click",function(e){if(e.target.dataset.w)setWon(+e.target.dataset.w)});
  $("won").addEventListener("input",function(){var w=+this.value.replace(/\D/g,"");this.value=w?fmt(w):"";setWon(w,true)});
  $("form").addEventListener("submit",function(e){e.preventDefault()});
- $("own").value=st.own||"";$("c30").value=st.c30;$("c20").value=st.c20;$("daily").checked=st.daily;$("newbie").checked=st.newbie;
+ $("own").value=st.own||"";["c50","c40","c30","c20","c10"].forEach(function(k){$(k).value=st[k]});$("daily").checked=st.daily;$("newbie").checked=st.newbie;
  $("own").addEventListener("input",function(){st.own=Math.min(50000,Math.max(0,Math.floor(+this.value)||0));draw(true)});
- ["c30","c20"].forEach(function(k){$(k).addEventListener("change",function(){st[k]=+this.value;draw(true)})});
+ ["c50","c40","c30","c20","c10"].forEach(function(k){$(k).addEventListener("change",function(){st[k]=+this.value;draw(true)})});
  ["daily","newbie"].forEach(function(k){$(k).addEventListener("change",function(){st[k]=this.checked;eff();draw(true)})});
  $("result").addEventListener("click",function(e){var w=e.target.dataset.more;if(w)setWon(+w)});
  ["quick","less"].forEach(function(id){$(id).addEventListener("click",function(e){var t=e.target.closest("tr[data-w]");if(t){setWon(+t.dataset.w);$("result").scrollIntoView({block:"nearest"})}})});
