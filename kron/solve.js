@@ -146,8 +146,8 @@
     }
 
     // 현금 → 펄 (쿠폰·크론석이 붙지 않은 펄 상자)
-    var boxes = REGULAR.map(function (r) { return { name: "펄 상자 " + r[0].toLocaleString("ko-KR") + "원", price: r[0], pearls: r[1], left: Infinity, regular: true, limitText: "" }; });
-    plain.forEach(function (o) { if (!REGULAR.some(function (r) { return r[0] === o.price && r[1] >= o.pearls; })) boxes.push(o); });
+    // 한정 상자를 먼저 두어, 펄이 같으면 증정품이 붙은 한정 상자를 고른다
+    var boxes = plain.concat(REGULAR.map(function (r) { return { name: "펄 상자 " + r[0].toLocaleString("ko-KR") + "원", price: r[0], pearls: r[1], left: Infinity, regular: true, limitText: "" }; }));
     var g = null, gp = null, gcap = -1;
     function cashTable(B) {
       if (B <= gcap) return;
@@ -223,7 +223,30 @@
       REGULAR.slice().reverse().forEach(function (r) { var n = Math.floor(b / r[0]); P += n * r[1]; b -= n * r[0]; });
       return Math.floor((P + own) / base.price) * base.cron;
     }
-    return { solve: solve, naive: naive, base: base };
+    /* 조금 더 보태면 1만 원당 크론석이 오르는 금액. 가장 적게 보태는 금액 하나, 30,000원 안에서 가장 좋은 금액 하나 */
+    function boost(won, max) {
+      var now = Math.floor(won / UNIT) * UNIT, out = [];
+      if (now < UNIT || now + UNIT > max) return out;
+      var last = Math.min(max, now + 30000), rate = solve(won).total / won, best = null;
+      solve(last); // 표를 한 번만 만들도록 가장 큰 금액부터
+      for (var w = now + UNIT; w <= last; w += UNIT) {
+        var t = solve(w).total;
+        if (t / w > (best ? best.rate : rate) * 1.002) best = { won: w, total: t, rate: t / w };
+        if (best && !out.length) out.push(best);
+      }
+      if (best && out[0] !== best) out.push(best);
+      if (out.length && out[0].won <= now + 5000) return out;
+      // 1,000원짜리 여러 개 대신 한정 상자를 살 수 있게 되는 금액 (펄은 늘지만 크론석은 그대로일 수도 있음)
+      var here = solve(won), has = function (x, o) { return x.cash.some(function (i) { return i.o === o; }); }, swap = null;
+      for (w = now + UNIT; w <= Math.min(last, now + 5000); w += UNIT) {
+        var x = solve(w), fresh = x.cash.some(function (i) { return !i.o.regular && !has(here, i.o); });
+        if (!swap && fresh && (x.pearls - here.pearls) / (w - now) > 0.0176) swap = { won: w, total: x.total, rate: x.total / w };
+        else if (swap && swap.total <= here.total + 1e-7 && x.total > here.total + 1e-7) { out.unshift({ won: w, total: x.total, rate: x.total / w }); break; }
+      }
+      if (swap) out.unshift(swap);
+      return out.slice(0, 2);
+    }
+    return { solve: solve, naive: naive, boost: boost, base: base };
   }
 
   var api = { offers: offers, solver: solver, cronOf: cronOf, cut: cut, REGULAR: REGULAR };
