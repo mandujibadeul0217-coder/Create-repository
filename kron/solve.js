@@ -7,9 +7,10 @@
   var CRON = /^크론석(?: 상자| 꾸러미)?(?: - )?\s*([\d,]*)개?$/;
   var RATES = [40, 30, 20, 10];
   var OUTFIT = 50; // 의상 할인 쿠폰(마일리지)의 할인율
-  /* 의상 쿠폰을 쓸 수 있는 상품: 기본상품이 모두 의상인 상품 (프레스티지 의상 패키지는 적용 확인, 나머지는 같다고 봄) */
+  /* 의상 쿠폰을 쓸 수 있는 상품: 기본상품·선택지가 모두 의상인 상품 [만두, 12/23 게임 화면으로 확인] */
   function isOutfit(p) {
-    return !p.pick && p.items.length > 0 && p.items.every(function (x) { return /의상.*(상자|세트)$/.test(x[0]); });
+    var all = p.items.concat(p.options || []);
+    return all.length > 0 && all.every(function (x) { return /의상.*(상자|세트)$/.test(x[0]); });
   }
 
   function pearlsOf(list) {
