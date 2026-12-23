@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>크론석 최대효율 계산기</title>
+<title>만두집아들의 크론석 최대효율 계산기</title>
 <meta name="claude:search" content="크론석 최대효율 계산기. 현질할 금액을 넣으면 지금 파는 펄 상점 상품으로 크론석을 가장 많이 얻는 구매 순서를 보여준다. 상품별 효율표와 펄상점 판매 기록 포함.">
 <style>
 :root{--bg:#f2f0eb;--panel:#fff;--line:#e4e0d7;--line2:#cfc9bc;--ink:#1c1b19;--sub:#4f4c46;--mut:#767268;--gold:#b08a3e;--goldink:#7d5f22;--goldbg:#f6efdc}
@@ -13,10 +13,19 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans KR"
 a{color:#1f5fa8}
 header{background:var(--panel);border-bottom:3px double var(--gold)}
 .wrap{max-width:1240px;margin:0 auto;padding-left:24px;padding-right:24px}
-header .wrap{display:flex;align-items:baseline;gap:18px;padding-top:16px;padding-bottom:14px;flex-wrap:wrap}
-h1{font-size:22px;margin:0;font-weight:700;letter-spacing:-.02em}
+header .wrap{display:flex;align-items:flex-end;gap:20px;padding-top:14px}
+header img{display:block;width:auto;height:118px;flex:none}
+header .tit{flex:1;min-width:0;align-self:center;padding:8px 0}
+h1{font-size:26px;line-height:1.3;margin:0;font-weight:700;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--goldink)}
 header .when{color:var(--mut);font-size:14px}
-header nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header nav{align-self:center;display:flex;gap:8px;font-size:14px}
+header nav a{display:flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);font-weight:600;text-decoration:none;white-space:nowrap}
+header nav a:hover{background:var(--goldbg);border-color:var(--gold)}
+header nav svg{width:20px;height:14px;flex:none}
+#live{background:#c4161c;color:#fff;font-size:12px;font-weight:700;line-height:1;padding:4px 6px;letter-spacing:.04em}
+#live[hidden]{display:none}
+#yt.on{border-color:#c4161c;outline:1px solid #c4161c}
 main.wrap{padding-top:26px;padding-bottom:60px}
 .top{display:grid;grid-template-columns:340px minmax(0,1fr);grid-template-rows:auto 1fr;gap:26px;align-items:start}
 #result{grid-column:2;grid-row:1/3}
@@ -38,7 +47,7 @@ button[aria-pressed=true],button[aria-selected=true]{background:var(--ink);color
 .opt input[type=checkbox]{width:18px;height:18px;accent-color:var(--ink)}
 .opt label.row{cursor:pointer}
 .sum{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;border-bottom:1px solid var(--line2);padding-bottom:16px;margin-bottom:18px;gap:18px;align-items:end}
-.sum b{display:block;font-size:24px;line-height:1.25;font-weight:700}
+.sum b{display:block;white-space:nowrap;font-size:24px;line-height:1.25;font-weight:700}
 .sum div:first-child b{font-size:42px;color:var(--goldink)}
 .sum span{font-size:14px;color:var(--sub)}
 .step{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
@@ -85,9 +94,11 @@ summary span{font-weight:400;color:var(--mut);margin-left:10px;font-size:14px}
 .basis li{margin:4px 0}
 td input{width:62px;padding:3px 6px}
 .err{padding:30px;text-align:center}
-@media (max-width:860px){
-/* 블로그 본문처럼 좁은 폭(약 560~860px) */
+@media (max-width:1000px){
+/* 블로그 본문처럼 좁은 폭(약 560~1000px) */
 .wrap{padding-left:12px;padding-right:12px}main.wrap{padding-top:16px;padding-bottom:24px}
+header .wrap{gap:14px}header img{height:104px}h1{font-size:21px}h1 span{display:block}
+header nav{flex-direction:column;gap:6px}header nav a{min-height:36px;padding:0 12px;justify-content:center}
 .top{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:18px}#result{grid-column:auto;grid-row:auto}
 .panel{padding:16px 18px}section{margin-top:18px}
 #form{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:28px}
@@ -100,7 +111,9 @@ th,td{padding-left:7px;padding-right:7px}td.name{min-width:200px}
 #eff .opt2{display:none}
 }
 @media (max-width:560px){
-.panel{padding:16px 14px}header nav{margin-left:0}
+.panel{padding:16px 14px}
+header .wrap{flex-wrap:wrap;gap:0 12px;padding-top:12px}header img{height:78px;order:1}header .tit{order:2;padding:0}h1{font-size:19px}
+header nav{order:0;width:100%;flex-direction:row;margin-bottom:10px}header nav a{flex:1;padding:0 6px}
 #form{display:block}#form .quick{margin-bottom:18px}#form .opt{border-left:0;border-top:1px solid var(--line);padding:14px 0 0}
 .sum{grid-template-columns:1fr 1fr}.sum b{font-size:24px}.sum div:first-child{grid-column:1/-1}.sum div:first-child b{font-size:42px}
 .step{grid-template-columns:minmax(0,1fr);gap:6px}.step h3 small{display:inline;margin-left:8px}
@@ -112,8 +125,9 @@ ul.buy li:not(.total):has(input,.nock)>.gain{padding-left:26px}
 </head>
 <body>
 <header><div class="wrap">
-<h1>크론석 최대효율 계산기</h1><span class="when" id="when"></span>
-<nav><a href="https://mandujibadeul0217-coder.github.io/Create-repository/">스펙업 가이드</a><a href="https://www.youtube.com/@BDODictionary">만두집아들 유튜브</a></nav>
+<img src="mandu.webp" width="433" height="360" alt="학사모를 쓴 만두와 고양이, 흑정령">
+<div class="tit"><h1><span><em>만두집아들</em>의</span> 크론석 최대효율 계산기</h1><span class="when" id="when"></span></div>
+<nav><a href="https://mandujibadeul0217-coder.github.io/Create-repository/" target="_blank" rel="noopener">스펙업 가이드</a><a id="yt" href="https://www.youtube.com/@BDODictionary" target="_blank" rel="noopener"><svg viewBox="0 0 20 14" aria-hidden="true"><path fill="#c4161c" d="M0 0h20v14H0z"/><path fill="#fff" d="M8 3.5v7L14 7z"/></svg><span>만두집아들 유튜브</span><span id="live" hidden>LIVE</span></a></nav>
 </div></header>
 <main class="wrap" id="app">
 <div class="top">
@@ -278,6 +292,13 @@ function start(shop,val){
  $("won").value=fmt(st.won);eff();log();basis();draw(true);
 }
 var get=function(u){return fetch(u,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(u);return r.json()})};
+/* 생방송 여부: 저장소의 live 작업이 10분마다 확인해 live.json에 남긴다. 열어 둔 화면은 5분마다 다시 읽는다 */
+function live(){
+ get("../live.json?t="+Math.floor(Date.now()/3e5)).then(function(d){
+  var on=d.live===true;$("live").hidden=!on;$("yt").className=on?"on":"";
+  $("yt").href=on&&/^https:\/\/www\.youtube\.com\//.test(d.url)?d.url:"https://www.youtube.com/@BDODictionary"}).catch(function(){});
+}
+live();setInterval(live,3e5);
 if(window.KRON_DATA)start(window.KRON_DATA.shop,window.KRON_DATA.values);
 else Promise.all([get("data/shop.json"),get("data/values.json")]).then(function(a){start(a[0],a[1])}).catch(function(){$("app").innerHTML='<p class="err">펄 상점 데이터를 불러오지 못했습니다. 새로고침해 주세요.</p>'});
 })();
