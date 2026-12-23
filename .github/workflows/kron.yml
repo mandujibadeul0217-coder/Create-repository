@@ -1,0 +1,29 @@
+name: kron-shop
+# 매주 수요일 09:01, 13:01(KST)에 펄 상점 공지를 읽어 kron/data/shop.json 갱신
+on:
+  schedule:
+    - cron: "1 0 * * 3"
+    - cron: "1 4 * * 3"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: kron-shop
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 공지 읽기
+        run: python3 kron/tools/collect.py
+      - name: 크론석 값이 없는 새 구성품 확인
+        run: python3 kron/tools/check.py || echo "::warning::값이 없는 새 구성품이 있음 (0으로 계산됨)"
+      - name: 바뀌었으면 저장
+        run: |
+          git add kron/data/shop.json
+          git diff --cached --quiet && exit 0
+          git config user.name "excel-desert-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git commit -m "펄 상점 판매 목록 갱신"
+          git pull --rebase origin main
+          git push origin HEAD:main
