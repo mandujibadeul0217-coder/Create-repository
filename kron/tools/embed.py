@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""블로그 HTML 모드에 붙여 넣을 한 덩어리 코드 만들기
+"""블로그용 kron/embed.js 만들기 (index.html, solve.js를 고친 뒤 실행)
 
-  python3 kron/tools/embed.py 저장할파일.txt
+  python3 kron/tools/embed.py [블로그에 붙일 코드를 저장할 파일.txt]
 
-섀도 DOM 안에 그려서 블로그 스킨과 서로 영향을 주지 않는다. 판매 목록은 만든 시점 그대로 들어간다.
+블로그에는 SNIPPET 두 줄만 붙인다. embed.js가 섀도 DOM 안에 그려서 블로그 스킨과 서로 영향을 주지 않고,
+판매 목록은 열 때마다 공개 주소의 data/*.json을 읽으므로 블로그 글은 고칠 필요가 없다.
 """
 import json
 import pathlib
@@ -11,7 +12,10 @@ import re
 import sys
 
 KRON = pathlib.Path(__file__).resolve().parents[1]
-WEEKS = 4  # 용량을 줄이려고 최근 공지만 넣음
+URL = "https://mandujibadeul0217-coder.github.io/Create-repository/kron/"
+SNIPPET = f'''<div id="kron-calc"></div>
+<script src="{URL}embed.js" charset="utf-8"></script>
+'''
 
 
 def swap(text, old, new):
@@ -32,28 +36,25 @@ def main():
     css = swap(css, "@media (max-width:", "@container kron (max-width:")
     app = swap(app, "document.getElementById(i)", "root.getElementById(i)")
     app = swap(app, "document.querySelectorAll(", "root.querySelectorAll(")
-    app = swap(app, "window.KRON_DATA", "DATA")
+    app = swap(app, "window.KRON_DATA", "null")
+    app = swap(app, "fetch(u,", "fetch(BASE+u,")
 
-    shop = json.loads((KRON / "data" / "shop.json").read_text("utf-8"))
-    keep = sorted(shop["notices"], key=int, reverse=True)[:WEEKS]
-    shop["notices"] = {k: shop["notices"][k] for k in keep}
-    values = json.loads((KRON / "data" / "values.json").read_text("utf-8"))
-    values["zero"] = []
     dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
     code = "\n".join([
-        '<div id="kron-calc"></div>',
-        "<script>",
+        "/* kron/tools/embed.py로 만든 파일. 직접 고치지 말 것 */",
         "(function(){",
         'var host=document.getElementById("kron-calc");if(!host||host.shadowRoot)return;',
         'var root=host.attachShadow({mode:"open"});',
         "root.innerHTML=" + dump("<style>" + css + '</style><div class="page">' + body + "</div>") + ";",
-        "var DATA=" + dump({"shop": shop, "values": values}) + ";",
-        solve, app, "})();", "</script>",
+        'var BASE=((document.currentScript||{}).src||' + dump(URL) + ').replace(/[^\\/]*$/,"");',
+        solve, app, "})();",
     ])
     code = re.sub(r"\n\s*\n+", "\n", code) + "\n"
-    pathlib.Path(sys.argv[1]).write_text(code, "utf-8")
-    print(f"{sys.argv[1]} {len(code.encode()) / 1024:.0f}KB")
+    (KRON / "embed.js").write_text(code, "utf-8")
+    print(f"embed.js {len(code.encode()) / 1024:.0f}KB")
+    if len(sys.argv) > 1:
+        pathlib.Path(sys.argv[1]).write_text(SNIPPET, "utf-8")
 
 
 if __name__ == "__main__":
