@@ -34,6 +34,7 @@ def main():
     css = swap(css, ":root{", ":host{all:initial;display:block;container:kron / inline-size;")
     css = swap(css, "\nbody{margin:0;", "\n.page{")
     css = swap(css, "@media (max-width:", "@container kron (max-width:")
+    body = swap(body, 'src="mandu.webp"', f'src="{URL}mandu.webp"')
     app = swap(app, "document.getElementById(i)", "root.getElementById(i)")
     app = swap(app, "document.querySelectorAll(", "root.querySelectorAll(")
     app = swap(app, "window.KRON_DATA", "null")
