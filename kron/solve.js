@@ -2,7 +2,8 @@
 (function (root) {
   "use strict";
   var UNIT = 1000; // 현금 계산 단위(원)
-  var REGULAR = [[1000, 16], [10000, 165], [30000, 505], [50000, 860], [100000, 1760], [200000, 3625]]; // 상시 펄 상자
+  // 1,000원 낱개 상자(16펄)는 추천하지 않는다: 만 원 상자를 사는 쪽이 낫다 [만두]
+  var REGULAR = [[10000, 165], [30000, 505], [50000, 860], [100000, 1760], [200000, 3625]]; // 상시 펄 상자
   var CRON = /^크론석(?: 상자| 꾸러미)?(?: - )?\s*([\d,]*)개?$/;
   var RATES = [30, 20, 10];
 
@@ -210,7 +211,8 @@
         if (same) { same.n += i.n; same.cost += i.cost; } else merged.push(i);
       });
       return {
-        total: best.total, pearls: best.x.P, rest: t.rest, cashRest: won - (B - c.rest) * UNIT,
+        total: best.total, pearls: best.x.P, rest: t.rest, cashRest: won - (B - c.rest) * UNIT, spent: (B - c.rest) * UNIT,
+        rate: B > c.rest ? best.total / ((B - c.rest) * UNIT) : 0,
         cash: best.x.set.map(function (o) { return { o: o, n: 1 }; }).concat(c.items).sort(function (a, b) { return (a.o.need ? 1 : 0) - (b.o.need ? 1 : 0) || b.o.price - a.o.price; }),
         first: best.gs.map(function (o) { return { o: o, n: 1, rate: 0, cost: o.price }; }),
         items: merged.sort(function (a, b) { return b.rate - a.rate || b.o.cron / b.o.price - a.o.cron / a.o.price; })
@@ -223,30 +225,28 @@
       REGULAR.slice().reverse().forEach(function (r) { var n = Math.floor(b / r[0]); P += n * r[1]; b -= n * r[0]; });
       return Math.floor((P + own) / base.price) * base.cron;
     }
-    /* 조금 더 보태면 1만 원당 크론석이 오르는 금액. 가장 적게 보태는 금액 하나, 30,000원 안에서 가장 좋은 금액 하나 */
-    function boost(won, max) {
-      var now = Math.floor(won / UNIT) * UNIT, out = [];
-      if (now < UNIT || now + UNIT > max) return out;
-      var last = Math.min(max, now + 30000), rate = solve(won).total / won, best = null;
-      solve(last); // 표를 한 번만 만들도록 가장 큰 금액부터
-      for (var w = now + UNIT; w <= last; w += UNIT) {
-        var t = solve(w).total;
-        if (t / w > (best ? best.rate : rate) * 1.002) best = { won: w, total: t, rate: t / w };
-        if (best && !out.length) out.push(best);
+    /* 10,000원 안에서 조금 보태면 상자를 하나 더 살 수 있는 가장 적은 금액 */
+    function more(won, max) {
+      var here = solve(won), now = Math.floor(won / UNIT) * UNIT;
+      for (var w = now + UNIT; w <= Math.min(max, now + 10000); w += UNIT) {
+        var x = solve(w), add = x.cash.filter(function (i) { return !here.cash.some(function (h) { return h.o === i.o && h.n >= i.n; }); });
+        if (!add.length || x.cashRest || x.pearls <= here.pearls) continue;
+        if (w - now < 10000 || add.some(function (i) { return !i.o.regular; })) return { won: w, add: add, plan: x };
       }
-      if (best && out[0] !== best) out.push(best);
-      if (out.length && out[0].won <= now + 5000) return out;
-      // 1,000원짜리 여러 개 대신 한정 상자를 살 수 있게 되는 금액 (펄은 늘지만 크론석은 그대로일 수도 있음)
-      var here = solve(won), has = function (x, o) { return x.cash.some(function (i) { return i.o === o; }); }, swap = null;
-      for (w = now + UNIT; w <= Math.min(last, now + 5000); w += UNIT) {
-        var x = solve(w), fresh = x.cash.some(function (i) { return !i.o.regular && !has(here, i.o); });
-        if (!swap && fresh && (x.pearls - here.pearls) / (w - now) > 0.0176) swap = { won: w, total: x.total, rate: x.total / w };
-        else if (swap && swap.total <= here.total + 1e-7 && x.total > here.total + 1e-7) { out.unshift({ won: w, total: x.total, rate: x.total / w }); break; }
-      }
-      if (swap) out.unshift(swap);
-      return out.slice(0, 2);
+      return null;
     }
-    return { solve: solve, naive: naive, boost: boost, base: base };
+    /* 근처(±10%, 최소 1만·최대 5만 원)에서 1만 원당 크론석이 가장 높은 금액 */
+    function near(won, max) {
+      var gap = Math.ceil(Math.min(50000, Math.max(10000, won * 0.1)) / UNIT) * UNIT, now = Math.floor(won / UNIT) * UNIT;
+      var lo = Math.max(UNIT, now - gap, Math.ceil(now * 0.7 / UNIT) * UNIT), hi = Math.min(max, now + gap), best = null;
+      solve(hi); // 표를 한 번만 만들도록 가장 큰 금액부터
+      for (var w = hi; w >= lo; w -= UNIT) {
+        var x = solve(w);
+        if (!x.cashRest && (!best || x.rate > best.plan.rate + 1e-9)) best = { won: w, plan: x };
+      }
+      return best && { won: best.won, plan: best.plan, lo: lo, hi: hi };
+    }
+    return { solve: solve, naive: naive, more: more, near: near, base: base };
   }
 
   var api = { offers: offers, solver: solver, cronOf: cronOf, cut: cut, REGULAR: REGULAR };
