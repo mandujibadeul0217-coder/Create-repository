@@ -1,6 +1,6 @@
 name: live
 # 유튜브 채널 생방송 여부 확인 → live.json (상태가 바뀔 때만 커밋)
-# GitHub 예약 실행은 몇 시간씩 밀려서, 한 번 켜지면 약 5시간 50분 동안 3분마다 확인하고 끝날 때 다음 실행을 이어서 띄움
+# GitHub 예약 실행은 몇 시간씩 밀려서, 한 번 켜지면 약 5시간 50분 동안 10분마다 확인하고 끝날 때 다음 실행을 이어서 띄움
 on:
   schedule:
     - cron: "*/30 * * * *"
@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
-      - name: 방송 확인 (3분마다)
+      - name: 방송 확인 (10분마다)
         run: |
           git config user.name "excel-desert-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -41,7 +41,7 @@ jobs:
                 git pull -q --rebase origin main && git push -q origin HEAD:main || echo "푸시 실패 → 다음 회차"
               fi
             fi
-            sleep 180
+            sleep 600
           done
       - name: 다음 실행 이어서 띄우기
         if: always()
