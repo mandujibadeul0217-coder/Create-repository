@@ -240,7 +240,23 @@ var BASE=((document.currentScript||{}).src||"https://mandujibadeul0217-coder.git
       }
       return best && { won: best.won, plan: best.plan, lo: lo, hi: hi };
     }
-    return { solve: solve, naive: naive, more: more, near: near, base: base };
+    /* 남는 펄로 낱개를 사게 될 때, 조금(10%, 최소 3만·최대 5만 원) 보태면 낱개보다 효율 좋은 상품을 하나 더 살 수 있는 가장 적은 금액.
+       지금 추천한 상품은 모두 그대로 살 수 있어야 한다 [만두] */
+    function insteadOfSingles(won, max) {
+      var here = solve(won), now = Math.floor(won / UNIT) * UNIT;
+      if (!here.items.some(function (i) { return i.o === base; })) return null;
+      var count = function (r, o) { return r.first.concat(r.items).reduce(function (n, i) { return n + (i.o === o ? i.n : 0); }, 0); };
+      var hi = Math.min(max, now + Math.ceil(Math.min(50000, Math.max(30000, won * 0.1)) / UNIT) * UNIT);
+      solve(hi); /* 표를 한 번만 만들도록 가장 큰 금액부터 */
+      for (var w = now + UNIT; w <= hi; w += UNIT) {
+        var x = solve(w);
+        if (x.cashRest || here.first.concat(here.items).some(function (i) { return i.o !== base && count(x, i.o) < count(here, i.o); })) continue;
+        var add = x.items.filter(function (i) { return i.o !== base && count(x, i.o) > count(here, i.o) && i.o.cron * i.n / i.cost > base.cron / base.price * 1.2; });
+        if (add.length) return { won: w, add: add, plan: x };
+      }
+      return null;
+    }
+    return { solve: solve, naive: naive, more: more, near: near, insteadOfSingles: insteadOfSingles, base: base };
   }
   var api = { offers: offers, solver: solver, cronOf: cronOf, cut: cut, REGULAR: REGULAR };
   if (typeof module !== "undefined") module.exports = api; else root.Kron = api;
@@ -270,7 +286,7 @@ function row(i,extra,cost,gain){
  return'<li><span>'+(o.regular||o.limit>99?'<span class="nock"></span>'+name:'<label><input type="checkbox" data-buy="'+esc(key(o))+'" data-n="'+i.n+'" aria-label="'+esc(o.name)+' 이미 구매">'+name+'</label>')+extra+'</span><span class="num">'+cost+'</span><span class="num gain dim">'+gain+'</span></li>';
 }
 function boxRow(i){return row(i,couponText(i.o)+(i.o.cron?'<span class="tag">크론석 '+fmt(i.o.cron)+'</span>':''),man(i.o.price*i.n),"+"+fmt(i.o.pearls*i.n)+"펄")}
-function itemRow(i){return row(i,(i.rate?'<span class="tag">'+i.rate+'% 쿠폰 사용</span>':"")+couponText(i.o),fmt(i.cost)+"펄","크론석 "+fmt(i.o.cron*i.n))}
+function itemRow(i,up){return row(i,(up&&i.o===sol.base?'<span class="tag">'+fmt(up.won-st.won)+'원 보태면 더 좋음</span>':"")+(i.rate?'<span class="tag">'+i.rate+'% 쿠폰 사용</span>':"")+couponText(i.o),fmt(i.cost)+"펄","크론석 "+fmt(i.o.cron*i.n))}
 function hadRows(pearl){
  return list.filter(function(o){return(o.cur==="펄")===pearl&&o.left<o.limit}).map(function(o){
   var n=o.limit-o.left,k=esc(key(o)),rate=Object.keys(o.coupon||{})[0];
@@ -281,11 +297,12 @@ function hadRows(pearl){
 function step(t,s,rows){return rows?'<div class="step"><h3>'+t+'<small>'+s+'</small></h3><ul class="buy">'+rows+'</ul></div>':""}
 function couponText(o){return Object.keys(o.coupon||{}).map(function(r){return'<span class="tag">'+r+'% 쿠폰</span>'}).join("")}
 function names(add){return add.map(function(i){return i.o.regular?i.o.name:short(i.o.name)}).join(", ")}
-function advice(r,near){
- var m=sol.more(st.won,MAX),h="";
- if(m){var g=m.plan.total-r.total;
-  h+='<p><span><b>'+fmt(m.won-st.won)+'원만 보태서 '+esc(names(m.add))+' 하나 더'+(near&&near.won===m.won?'<span class="tag">근처 추천 금액</span>':'')+'</b><small>전체 펄 '+fmt(r.pearls)+' → '+fmt(m.plan.pearls)+', 크론석 '+(g>=.5?'+'+fmt(g)+'개':'은 그대로, 남는 펄은 다음 구매에 사용')+'</small></span><button type="button" data-more="'+m.won+'">'+fmt(m.won)+'원으로 보기</button></p>'}
- if(near&&near.won!==st.won&&(!m||m.won!==near.won)&&(near.won===r.spent||near.plan.rate>r.rate*1.002)){
+function advice(r,near,up){
+ var m=sol.more(st.won,MAX),h="",tag=function(w){return near&&near.won===w?'<span class="tag">근처 추천 금액</span>':''};
+ if(up)h+='<p><span><b>'+fmt(up.won-st.won)+'원 더 보태면 '+esc(names(up.add))+'까지 구매'+tag(up.won)+'</b><small>크론석 +'+fmt(up.plan.total-r.total)+'개, 1만 원당 '+fmt(r.rate*1e4)+' → '+fmt(up.plan.rate*1e4)+'개</small></span><button type="button" data-more="'+up.won+'">'+fmt(up.won)+'원으로 보기</button></p>';
+ if(m&&!(up&&up.won===m.won)){var g=m.plan.total-r.total;
+  h+='<p><span><b>'+fmt(m.won-st.won)+'원만 보태서 '+esc(names(m.add))+' 하나 더'+tag(m.won)+'</b><small>전체 펄 '+fmt(r.pearls)+' → '+fmt(m.plan.pearls)+', 크론석 '+(g>=.5?'+'+fmt(g)+'개':'은 그대로, 남는 펄은 다음 구매에 사용')+'</small></span><button type="button" data-more="'+m.won+'">'+fmt(m.won)+'원으로 보기</button></p>'}
+ if(near&&near.won!==st.won&&(!m||m.won!==near.won)&&(!up||up.won!==near.won)&&(near.won===r.spent||near.plan.rate>r.rate*1.002)){
   h+='<p><span><b>근처 추천 금액 '+fmt(near.won)+'원</b><small>'+(near.won===r.spent?'크론석은 그대로, '+fmt(st.won-near.won)+'원 절약. 1만 원당 ':'1만 원당 '+fmt(r.rate*1e4)+' → ')+fmt(near.plan.rate*1e4)+'개, 크론석 '+fmt(near.plan.total)+'개. '+fmt(near.lo)+'~'+fmt(near.hi)+'원 중 가장 효율적</small></span><button type="button" data-more="'+near.won+'">'+fmt(near.won)+'원으로 보기</button></p>'}
  return h?'<div class="more">'+h+'</div>':"";
 }
@@ -301,12 +318,12 @@ function totalRow(cost,gain){return'<li class="total"><span>합계</span><span c
 function result(){
  if(st.won<1000)$("cmp").hidden=true;
  if(st.won<1000&&!st.own){$("result").innerHTML='<p class="note">1,000원 이상 입력하면 구매 목록이 나옵니다.</p>';return}
- var near=st.won>=1000?sol.near(st.won,MAX):null,r=sol.solve(st.won);
+ var near=st.won>=1000?sol.near(st.won,MAX):null,r=sol.solve(st.won),up=st.won>=1000?sol.insteadOfSingles(st.won,MAX):null;
  if(st.won>=1000)compare(near);
- var h='<div class="sum"><div><span>크론석 기대값</span><b>'+fmt(r.total)+'개</b></div><div><span>은화로</span><b>'+silver(r.total)+'</b></div><div><span>1만 원당</span><b>'+(r.spent?fmt(r.rate*1e4)+'개':'-')+'</b></div><div><span>전체 펄'+(st.own?' (가진 펄 포함)':'')+'</span><b>'+fmt(r.pearls)+'펄</b></div></div>'+(st.won>=1000?advice(r,near):'');
+ var h='<div class="sum"><div><span>크론석 기대값</span><b>'+fmt(r.total)+'개</b></div><div><span>은화로</span><b>'+silver(r.total)+'</b></div><div><span>1만 원당</span><b>'+(r.spent?fmt(r.rate*1e4)+'개':'-')+'</b></div><div><span>전체 펄'+(st.own?' (가진 펄 포함)':'')+'</span><b>'+fmt(r.pearls)+'펄</b></div></div>'+(st.won>=1000?advice(r,near,up):'');
  var cost=function(a){return a.reduce(function(t,i){return t+i.cost},0)};
  var boxes=function(need){return r.cash.filter(function(i){return!!i.o.need===need}).map(boxRow).join("")};
- var buy=function(a){return a.map(itemRow).join("")};
+ var buy=function(a){return a.map(function(i){return itemRow(i,up)}).join("")};
  var s1=boxes(false),had=hadRows(false),hadItems=hadRows(true),s2=buy(r.first),s3=boxes(true),s4=buy(r.items),sum=function(a,need,f){return a.reduce(function(t,i){return t+(!!i.o.need===need?i.o[f]*i.n:0)},0)},k=0,no=function(t){k++;return k+". "+t};
  h+=(s1||had?step(no("펄 충전"),"이미 샀으면 체크",(s1?s1+totalRow(man(sum(r.cash,false,"price")),"+"+fmt(sum(r.cash,false,"pearls"))+"펄"):"")+had):"")
   +(s2?step(no("먼저 구매"),"쿠폰·조건 상품",s2):"")

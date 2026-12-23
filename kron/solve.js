@@ -246,7 +246,23 @@
       }
       return best && { won: best.won, plan: best.plan, lo: lo, hi: hi };
     }
-    return { solve: solve, naive: naive, more: more, near: near, base: base };
+    /* 남는 펄로 낱개를 사게 될 때, 조금(10%, 최소 3만·최대 5만 원) 보태면 낱개보다 효율 좋은 상품을 하나 더 살 수 있는 가장 적은 금액.
+       지금 추천한 상품은 모두 그대로 살 수 있어야 한다 [만두] */
+    function insteadOfSingles(won, max) {
+      var here = solve(won), now = Math.floor(won / UNIT) * UNIT;
+      if (!here.items.some(function (i) { return i.o === base; })) return null;
+      var count = function (r, o) { return r.first.concat(r.items).reduce(function (n, i) { return n + (i.o === o ? i.n : 0); }, 0); };
+      var hi = Math.min(max, now + Math.ceil(Math.min(50000, Math.max(30000, won * 0.1)) / UNIT) * UNIT);
+      solve(hi); // 표를 한 번만 만들도록 가장 큰 금액부터
+      for (var w = now + UNIT; w <= hi; w += UNIT) {
+        var x = solve(w);
+        if (x.cashRest || here.first.concat(here.items).some(function (i) { return i.o !== base && count(x, i.o) < count(here, i.o); })) continue;
+        var add = x.items.filter(function (i) { return i.o !== base && count(x, i.o) > count(here, i.o) && i.o.cron * i.n / i.cost > base.cron / base.price * 1.2; });
+        if (add.length) return { won: w, add: add, plan: x };
+      }
+      return null;
+    }
+    return { solve: solve, naive: naive, more: more, near: near, insteadOfSingles: insteadOfSingles, base: base };
   }
 
   var api = { offers: offers, solver: solver, cronOf: cronOf, cut: cut, REGULAR: REGULAR };
