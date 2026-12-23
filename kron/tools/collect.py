@@ -111,7 +111,7 @@ def parse(page, no, title):
     y, mo, d = re.search(r"(\d{4})\.(\d{2})\.(\d{2})", title).groups()
     md = re.search(r"(\d{1,2})월\s*(\d{1,2})일", title)
     start = f"{y}-{int(md[1]):02d}-{int(md[2]):02d}" if md else f"{y}-{mo}-{d}"
-    toc = [re.sub(r"^\d+\.\s*", "", x) for x in rows if re.match(r"^\d{1,2}\.\s*\S", x)]
+    toc = [re.sub(r"^\d+\.\s*", "", x) for x in rows if re.match(r"^\d{1,2}\.\s*\S", x) and not x.endswith("%")]
     out, section, periods, prev_period = [], "", [], False
     no_coupon = [m for x in rows if "쿠폰 적용이 불가" in x for m in re.findall(r"'([^']+)'", x)]
     i = 0
@@ -119,6 +119,8 @@ def parse(page, no, title):
         x = rows[i]
         if x in toc and not (i + 1 < len(rows) and LIMIT.match(rows[i + 1])):
             section, periods, prev_period = x, [], False
+        if i and not prev_period and re.match(r"^(?:판매|할인) 기간|^상시 판매", x):  # 바로 윗줄이 소제목
+            section = rows[i - 1]
         if "판매" in x and x.startswith("상시"):
             periods = [("", None)]
         if re.search(r"(?:판매|할인) ?기간|정기점검 전까지", x) and PERIOD.search(x) and not x.startswith("*"):
@@ -199,6 +201,12 @@ def parse(page, no, title):
             while cut and "각" in rows[i + 1] and k and rows[k].endswith("상자") and not P_LINE.match(rows[k]):
                 out.append({**rec, "name": rows[k], "items": [[rows[k], 1]]})
                 k -= 1
+        # '960 펄 → 720 펄 (가문당 1회 구매 가능) 25% ▼' 한 줄 표기
+        one = re.match(rf"^{NUM} 펄 → {NUM} 펄 \((.+?) 구매 가능\) (\d+)% ▼$", x)
+        if one and i:
+            out.append({"date": start, "no": no, "name": rows[i - 1], "section": section, "badge": "",
+                        "list": to_int(one[1]), "price": to_int(one[2]), "cur": "펄", "disc": int(one[4]),
+                        "end": period_for(rows[i - 1], periods), "limit": one[3], "items": [[rows[i - 1], 1]], "bonus": []})
         c = P_CAT.match(x)
         if c and section and not re.match(r"^[\d,]+ 펄", x):
             label = c[1] if "제외" not in c[1] else f"{rows[i - 1]} ({c[1]})"
