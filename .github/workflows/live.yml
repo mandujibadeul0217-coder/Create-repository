@@ -18,6 +18,8 @@ jobs:
           html=$(curl -sL --max-time 30 -A "Mozilla/5.0" -H "Accept-Language: ko-KR" \
             "https://www.youtube.com/@BDODictionary/live" || true)
           if [ -z "$html" ]; then echo "가져오기 실패 → 그대로 둠"; exit 0; fi
+          echo "크기 $(echo "$html" | wc -c)"; echo "$html" | grep -o '<title>[^<]*' | head -1
+          echo "$html" | grep -o '"isLiveNow":[a-z]*\|"isLive":[a-z]*\|consent\.youtube\.com\|<link rel="canonical" href="[^"]*' | sort | uniq -c | head
           live=false; url="https://www.youtube.com/@BDODictionary/live"
           if echo "$html" | grep -q '"isLiveNow":true'; then
             live=true
