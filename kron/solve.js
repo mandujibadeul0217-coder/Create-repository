@@ -5,7 +5,12 @@
   // 1,000원 낱개 상자(16펄)는 추천하지 않는다: 만 원 상자를 사는 쪽이 낫다 [만두]
   var REGULAR = [[10000, 165], [30000, 505], [50000, 860], [100000, 1760], [200000, 3625]]; // 상시 펄 상자
   var CRON = /^크론석(?: 상자| 꾸러미)?(?: - )?\s*([\d,]*)개?$/;
-  var RATES = [30, 20, 10];
+  var RATES = [40, 30, 20, 10];
+  var OUTFIT = 50; // 의상 할인 쿠폰(마일리지)의 할인율
+  /* 의상 쿠폰을 쓸 수 있는 상품: 기본상품이 모두 의상인 상품 (프레스티지 의상 패키지는 적용 확인, 나머지는 같다고 봄) */
+  function isOutfit(p) {
+    return !p.pick && p.items.length > 0 && p.items.every(function (x) { return /의상.*(상자|세트)$/.test(x[0]); });
+  }
 
   function pearlsOf(list) {
     return list.reduce(function (s, x) {
@@ -53,7 +58,7 @@
         out.push({
           name: p.name, price: p.price, list: p.list, disc: p.disc, cur: p.cur, end: p.end, no: p.no, date: p.date,
           limit: limit, limitText: p.limit, left: Math.max(0, limit - ((opt.bought || {})[p.name + "|" + p.date] || 0)),
-          cron: cron, pearls: pearlsOf(all), coupon: coupon, need: p.need || null, noCoupon: !!p.noCoupon,
+          cron: cron, pearls: pearlsOf(all), coupon: coupon, need: p.need || null, noCoupon: !!p.noCoupon, outfit: isOutfit(p),
           items: p.items, bonus: p.bonus, options: p.options, pick: p.pick
         });
       });
@@ -84,65 +89,99 @@
     var base = pearl.filter(function (o) { return o.left >= 1000; }).sort(function (a, b) { return b.cron / b.price - a.cron / a.price; })[0];
     function beaten(o, price) { return base && o !== base && o.cron <= Math.floor(price / base.price) * base.cron; }
 
-    var maxC = RATES.map(function (r) {
-      var n = owned[r] || 0;
-      special.concat(givers).forEach(function (o) { n += o.coupon[r] || 0; });
-      return Math.min(n, 6);
-    });
-    var W = [1, maxC[0] + 1, (maxC[0] + 1) * (maxC[1] + 1)];
-    var S = W[2] * (maxC[2] + 1);
-    function digits(s) { return [s % W[1], Math.floor(s / W[1]) % (maxC[1] + 1), Math.floor(s / W[2])]; }
+    /* 쿠폰 상태 = [40%, 30%, 20%, 10%, 의상 50%] 남은 장수.
+       비싼 상품에 할인율 높은 쿠폰을 쓰는 것이 항상 이득이므로, 싼 상품부터 쌓고 가장 비싼 상품이 가장 좋은 쿠폰을 쓴다 */
+    var CAP = 6, F = RATES.length;
+    function clip(c) { return c.map(function (n) { return Math.min(n, CAP); }); }
+    function pop(c) { // 가장 좋은 전체 할인 쿠폰 한 장 사용
+      for (var k = 0; k < F; k++) if (c[k]) { var d = c.slice(); d[k]--; return { k: k, c: d }; }
+      return null;
+    }
+    /* 시작 상태들에서 쿠폰을 쓰며 갈 수 있는 상태 목록 (쿠폰 많은 순) */
+    function statesOf(starts) {
+      var at = {}, list = [];
+      (function add(cs) {
+        cs.forEach(function (c) {
+          var id = c.join();
+          if (at[id]) return;
+          var t = pop(c), st = at[id] = { id: id, c: c, sum: c.reduce(function (x, y) { return x + y; }, 0), rate: t ? RATES[t.k] : 0, next: null, bare: null };
+          list.push(st);
+          if (t) { add([t.c]); st.next = at[t.c.join()]; }
+          if (c[F]) { var d = c.slice(); d[F]--; add([d]); st.bare = at[d.join()]; }
+        });
+      })(starts);
+      return list.sort(function (x, y) { return y.sum - x.sum; });
+    }
 
     var body = pearl.filter(function (o) { return givers.indexOf(o) < 0 && forced.indexOf(o) < 0; });
-    var layers = [];
-    body.forEach(function (o) {
-      var plainOk = !beaten(o, o.price), canCut = !o.noCoupon && S > 1 && !beaten(o, cut(o.price, 30));
-      if (!plainOk && !canCut) return;
-      var left = o.left, couponCopies = canCut && o.price >= 300 ? Math.min(left, maxC[0] + maxC[1] + maxC[2]) : 0;
-      for (var i = 0; i < couponCopies; i++) {
-        var acts = [];
-        if (plainOk) acts.push({ o: o, n: 1, cost: o.price, d: 0, rate: 0 });
-        RATES.forEach(function (r, k) { if (maxC[k]) acts.push({ o: o, n: 1, cost: cut(o.price, r), d: W[k], k: k, rate: r }); });
-        layers.push(acts);
-      }
-      left -= couponCopies;
-      if (!plainOk) return;
-      if (o === base) { layers.unlimited = o; return; }
-      for (var b = 1; left > 0; b *= 2) { var n = Math.min(b, left); layers.push([{ o: o, n: n, cost: o.price * n, d: 0, rate: 0 }]); left -= n; }
+    var most = RATES.concat(OUTFIT).map(function (r, k) {
+      var n = (k < F ? owned[r] : owned.outfit) || 0;
+      if (k < F) special.concat(givers).forEach(function (o) { n += o.coupon[r] || 0; });
+      return Math.min(n, CAP);
     });
-    var dig = []; for (var s0 = 0; s0 < S; s0++) dig.push(digits(s0));
+    var general = most.slice(0, F).reduce(function (x, y) { return x + y; }, 0), topRate = RATES.filter(function (r, k) { return most[k]; })[0] || 0;
+    var bulk = [], single = [], unlimited = false; // bulk: 쿠폰 없이 여러 개, single: 쿠폰을 쓸 수 있는 한 개
+    body.forEach(function (o) {
+      var plainOk = !beaten(o, o.price), can = !o.noCoupon && o.price >= 300;
+      var g = can && general && !beaten(o, cut(o.price, topRate)), w = can && o.outfit && most[F] && !beaten(o, cut(o.price, OUTFIT));
+      if (!plainOk && !g && !w) return;
+      var left = o.left, copies = g || w ? Math.min(left, (g ? general : 0) + (w ? most[F] : 0)) : 0;
+      for (var i = 0; i < copies; i++) single.push({ o: o, n: 1, plain: plainOk, general: g, outfit: w });
+      left -= copies;
+      if (!plainOk) return;
+      if (o === base) { unlimited = true; return; }
+      for (var b = 1; left > 0; b *= 2) { var n = Math.min(b, left); bulk.push({ o: o, n: n, plain: true }); left -= n; }
+    });
+    single.sort(function (x, y) { return x.o.price - y.o.price; });
 
-    var f = null, choice = null, cap = -1;
-    function table(P) {
+    /* 쿠폰 없는 부분은 모든 상태가 같이 쓴다 */
+    var ground = null, groundPick = null, cap = -1;
+    function groundTable(P) {
       if (P <= cap) return;
-      cap = P;
-      f = []; choice = [];
-      var s, p;
-      for (s = 0; s < S; s++) {
-        f.push(new Float64Array(P + 1));
-        if (layers.unlimited) for (p = 0; p <= P; p++) f[s][p] = Math.floor(p / base.price) * base.cron;
-      }
-      layers.forEach(function (acts) {
-        var g = [], pick = [], s, p, a;
-        for (s = 0; s < S; s++) { g.push(Float64Array.from(f[s])); pick.push(new Uint8Array(P + 1)); }
-        for (a = 0; a < acts.length; a++) {
-          var act = acts[a], gain = act.o.cron * act.n, c = act.cost;
-          for (s = 0; s < S; s++) {
-            if (act.rate && !dig[s][act.k]) continue;
-            var from = f[s - act.d], to = g[s], pk = pick[s];
-            for (p = c; p <= P; p++) { var v = from[p - c] + gain; if (v > to[p] + 1e-7) { to[p] = v; pk[p] = a + 1; } }
-          }
-        }
-        f = g; choice.push(pick);
+      cap = P; tables = {}; groundPick = [];
+      ground = new Float64Array(P + 1);
+      if (unlimited) for (var p = 0; p <= P; p++) ground[p] = Math.floor(p / base.price) * base.cron;
+      bulk.forEach(function (a) {
+        var pick = new Uint8Array(P + 1), c = a.o.price * a.n, gain = a.o.cron * a.n;
+        for (var p = P; p >= c; p--) { var v = ground[p - c] + gain; if (v > ground[p] + 1e-7) { ground[p] = v; pick[p] = 1; } }
+        groundPick.push(pick);
       });
     }
-    function trace(s, P) {
-      var got = [];
-      for (var i = layers.length - 1; i >= 0; i--) {
-        var a = choice[i][s][P];
-        if (a) { var act = layers[i][a - 1]; got.push({ o: act.o, n: act.n, rate: act.rate, cost: act.cost }); P -= act.cost; s -= act.d; }
+    /* keep=true면 되짚기용 선택도 저장 (한 시작 상태만 계산할 때 사용) */
+    function couponTable(starts, keep) {
+      var states = statesOf(starts), f = {}, picks = [];
+      states.forEach(function (st) { f[st.id] = Float64Array.from(ground); });
+      single.forEach(function (a) {
+        var pick = {}, o = a.o, gain = o.cron;
+        states.forEach(function (st) {
+          var to = f[st.id], pk = keep ? pick[st.id] = new Uint8Array(cap + 1) : null;
+          var own = st.next && a.general ? f[st.next.id] : a.plain ? to : null, c = st.next && a.general ? cut(o.price, st.rate) : o.price;
+          var half = st.bare && a.outfit ? f[st.bare.id] : null, h = cut(o.price, OUTFIT);
+          for (var p = cap; p >= 0; p--) {
+            var v = to[p], k = 0, x;
+            if (own && p >= c && (x = own[p - c] + gain) > v + 1e-7) { v = x; k = 1; }
+            if (half && p >= h && (x = half[p - h] + gain) > v + 1e-7) { v = x; k = 2; }
+            if (k) { to[p] = v; if (pk) pk[p] = k; }
+          }
+        });
+        picks.push(pick);
+      });
+      return { f: f, picks: picks, states: states };
+    }
+    var tables = {};
+    function trace(start, P) {
+      var id = start.join(), t = tables[id] || (tables[id] = couponTable([start], true)), got = [];
+      var at = {}; t.states.forEach(function (st) { at[st.id] = st; });
+      var st = at[id], i, k;
+      for (i = single.length - 1; i >= 0; i--) {
+        k = t.picks[i][st.id][P];
+        if (!k) continue;
+        var a = single[i], rate = k === 2 ? OUTFIT : a.general && st.next ? st.rate : 0, c = cut(a.o.price, rate);
+        got.push({ o: a.o, n: 1, rate: rate, outfit: k === 2, cost: c }); P -= c;
+        if (k === 2) st = st.bare; else if (rate) st = st.next;
       }
-      if (layers.unlimited) { var n = Math.floor(P / base.price); if (n) { got.push({ o: base, n: n, rate: 0, cost: n * base.price }); P -= n * base.price; } }
+      for (i = bulk.length - 1; i >= 0; i--) if (groundPick[i][P]) { var b = bulk[i]; got.push({ o: b.o, n: b.n, rate: 0, cost: b.o.price * b.n }); P -= b.o.price * b.n; }
+      if (unlimited) { var n = Math.floor(P / base.price); if (n) { got.push({ o: base, n: n, rate: 0, cost: n * base.price }); P -= n * base.price; } }
       return { items: got, rest: P };
     }
 
@@ -173,41 +212,49 @@
     function subsets(a) { var r = [[]]; a.forEach(function (x) { r = r.concat(r.map(function (y) { return y.concat(x); })); }); return r; }
     var specialSets = subsets(special.reduce(function (a, o) { return a.concat(o); }, []));
     var giverSets = subsets(givers.concat(forced));
+    function couponsOf(set, gs) {
+      return clip(RATES.map(function (r) { return set.concat(gs).reduce(function (n, o) { return n + (o.coupon[r] || 0); }, owned[r] || 0); }).concat(owned.outfit || 0));
+    }
+    var starts = [];
+    specialSets.forEach(function (set) { giverSets.forEach(function (gs) { starts.push(couponsOf(set, gs)); }); });
+    var f = null, fcap = -1;
+    function table(P) {
+      groundTable(P);
+      if (fcap < cap) { fcap = cap; f = couponTable(starts, false).f; }
+    }
 
     function solve(won) {
       var B = Math.floor(won / UNIT), best = null;
       cashTable(B);
       var plans = [];
       specialSets.forEach(function (set) {
-        var c = 0, P = own, K = 0, cp = RATES.map(function (r) { return owned[r] || 0; }), req = [], ok = true;
+        var c = 0, P = own, K = 0, req = [], ok = true;
         set.forEach(function (o) {
           c += o.price / UNIT; P += o.pearls; K += o.cron;
-          RATES.forEach(function (r, k) { cp[k] += o.coupon[r] || 0; });
           if (o.need) { if (!needed[o.name]) ok = false; else if (needed[o.name] !== "done") req.push(needed[o.name]); }
         });
         if (!ok || c > B) return;
         P += g[B - c];
         // Step2 상자의 펄은 Step1을 산 뒤에 들어오므로 그 전에 Step1을 살 펄이 있어야 함
         var early = P - set.reduce(function (s, o) { return s + (o.need && needed[o.name] !== "done" ? o.pearls : 0); }, 0);
-        plans.push({ set: set, b: B - c, P: P, K: K, cp: cp, req: req, early: early });
+        plans.push({ set: set, b: B - c, P: P, K: K, req: req, early: early });
       });
       table(plans.reduce(function (m, x) { return Math.max(m, x.P); }, 0));
       plans.forEach(function (x) {
         giverSets.forEach(function (gs) {
           if (x.req.some(function (r) { return gs.indexOf(r) < 0; })) return;
-          var cost = 0, K = x.K, cp = x.cp.slice();
-          gs.forEach(function (o) { cost += o.price; K += o.cron; RATES.forEach(function (r, k) { cp[k] += o.coupon[r] || 0; }); });
+          var cost = 0, K = x.K;
+          gs.forEach(function (o) { cost += o.price; K += o.cron; });
           if (cost > x.P) return;
           if (x.req.length && x.req.reduce(function (s, r) { return s + r.price; }, 0) > x.early) return;
-          var s = 0; cp.forEach(function (n, k) { s += Math.min(n, maxC[k]) * W[k]; });
-          var total = K + f[s][x.P - cost];
+          var s = couponsOf(x.set, gs), total = K + f[s.join()][x.P - cost];
           if (!best || total > best.total + 1e-7) best = { total: total, x: x, gs: gs, s: s, P: x.P - cost };
         });
       });
       var t = trace(best.s, best.P), c = cashTrace(best.x.b);
       var merged = [];
       t.items.forEach(function (i) {
-        var same = merged.filter(function (m) { return m.o === i.o && m.rate === i.rate; })[0];
+        var same = merged.filter(function (m) { return m.o === i.o && m.rate === i.rate && !m.outfit === !i.outfit; })[0];
         if (same) { same.n += i.n; same.cost += i.cost; } else merged.push(i);
       });
       return {
