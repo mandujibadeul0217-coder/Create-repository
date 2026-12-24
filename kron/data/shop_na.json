@@ -476,6 +476,47 @@
       ]
      ],
      "newbie": true
+    },
+    {
+     "date": "2026-12-17",
+     "no": 10969,
+     "name": "Triple Venecil/Karki: Steadyhand Outfit",
+     "list": 6600,
+     "price": 5610,
+     "cur": "펄",
+     "disc": 15,
+     "end": "2026-12-31",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Venecil/Karki: Steadyhand Outfit Box",
+       3
+      ]
+     ],
+     "bonus": [
+      [
+       "[Title] Moe Moe Kyun!",
+       1
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-17",
+     "no": 10969,
+     "name": "[Best Collection 2026] [50% Off] Choose Your Maid Box",
+     "list": 3600,
+     "price": 1800,
+     "cur": "펄",
+     "disc": 50,
+     "end": "2026-12-31",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Choose Your Maid Box",
+       3
+      ]
+     ],
+     "bonus": []
     }
    ]
   },
@@ -846,6 +887,102 @@
      ],
      "bonus": [],
      "outfit": true
+    },
+    {
+     "date": "2026-12-10",
+     "no": 10915,
+     "name": "Choose Your Tier 4 Pet Pack",
+     "list": null,
+     "price": 4800,
+     "cur": "펄",
+     "disc": null,
+     "end": "2026-12-24",
+     "limit": "가문당 2회",
+     "items": [
+      [
+       "Tier 4 pet of your choice",
+       1
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-12-10",
+     "no": 10915,
+     "name": "Choose Your Winter Outfit Pack",
+     "list": 4400,
+     "price": 2640,
+     "cur": "펄",
+     "disc": 40,
+     "end": "2026-12-24",
+     "limit": "가문당 3회",
+     "items": [
+      [
+       "Outfit box of your choice",
+       2
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-12-10",
+     "no": 10915,
+     "name": "Backpack Bundle (50 Slots)",
+     "list": 4650,
+     "price": 2790,
+     "cur": "펄",
+     "disc": 40,
+     "end": "2026-12-31",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Inventory +16 Expansion Coupon",
+       1
+      ],
+      [
+       "Inventory +8 Expansion Coupon",
+       2
+      ],
+      [
+       "Inventory +4 Expansion Coupon",
+       3
+      ],
+      [
+       "Inventory +1 Expansion Coupon",
+       6
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-12-10",
+     "no": 10915,
+     "name": "Backpack Bundle (100 Slots)",
+     "list": 9150,
+     "price": 4575,
+     "cur": "펄",
+     "disc": 50,
+     "end": "2026-12-31",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Inventory +16 Expansion Coupon",
+       2
+      ],
+      [
+       "Inventory +8 Expansion Coupon",
+       4
+      ],
+      [
+       "Inventory +4 Expansion Coupon",
+       6
+      ],
+      [
+       "Inventory +1 Expansion Coupon",
+       12
+      ]
+     ],
+     "bonus": []
     }
    ]
   },
@@ -954,6 +1091,1419 @@
        1
       ]
      ]
+    },
+    {
+     "date": "2026-12-03",
+     "no": 10877,
+     "name": "[Calpheon Ball] All-in-One Pack I",
+     "list": 37460,
+     "price": 14984,
+     "cur": "펄",
+     "disc": 60,
+     "end": "2026-12-17",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "[이벤트] 프리미엄 의상 선택 상자",
+       2
+      ],
+      [
+       "궁극의 프리미엄 강화 상자",
+       2
+      ],
+      [
+       "초월의 프리미엄 강화 상자",
+       2
+      ]
+     ],
+     "bonus": [
+      [
+       "Advice of Valks (+200) Box",
+       1
+      ],
+      [
+       "Choose Your Combat Support Box",
+       3
+      ],
+      [
+       "[Event] Dim Origin of Dark Hunger",
+       20
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-03",
+     "no": 10877,
+     "name": "[Calpheon Ball] All-in-One Pack II",
+     "list": 18730,
+     "price": 7492,
+     "cur": "펄",
+     "disc": 60,
+     "end": "2026-12-17",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "[이벤트] 프리미엄 의상 선택 상자",
+       1
+      ],
+      [
+       "궁극의 프리미엄 강화 상자",
+       1
+      ],
+      [
+       "초월의 프리미엄 강화 상자",
+       1
+      ]
+     ],
+     "bonus": [
+      [
+       "Advice of Valks (+180) Box",
+       1
+      ],
+      [
+       "Choose Your Combat Support Box",
+       1
+      ],
+      [
+       "[Event] Dim Origin of Dark Hunger",
+       10
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-03",
+     "no": 10877,
+     "name": "December Starter Pack",
+     "list": 1026,
+     "price": 820,
+     "cur": "펄",
+     "disc": 20,
+     "end": "2026-12-17",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "따스한 여정의 선택 상자",
+       2
+      ]
+     ],
+     "bonus": [
+      [
+       "할인 30% 쿠폰",
+       1
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-03",
+     "no": 10877,
+     "name": "Choose Your Ultimate Pack I",
+     "list": 30600,
+     "price": 13770,
+     "cur": "펄",
+     "disc": 55,
+     "end": "2026-12-17",
+     "limit": "가문당 주간 5회",
+     "items": [],
+     "bonus": [
+      [
+       "[Event] Dim Origin of Dark Hunger",
+       15
+      ]
+     ],
+     "pick": 3,
+     "options": [
+      [
+       "[이벤트] 프리미엄 의상 선택 상자",
+       3
+      ],
+      [
+       "궁극의 프리미엄 강화 상자",
+       2
+      ]
+     ],
+     "dup": true
+    },
+    {
+     "date": "2026-12-03",
+     "no": 10877,
+     "name": "Choose Your Ultimate Pack II",
+     "list": 20400,
+     "price": 9180,
+     "cur": "펄",
+     "disc": 55,
+     "end": "2026-12-17",
+     "limit": "가문당 주간 5회",
+     "items": [],
+     "bonus": [
+      [
+       "[Event] Dim Origin of Dark Hunger",
+       10
+      ]
+     ],
+     "pick": 2,
+     "options": [
+      [
+       "[이벤트] 프리미엄 의상 선택 상자",
+       3
+      ],
+      [
+       "궁극의 프리미엄 강화 상자",
+       2
+      ]
+     ],
+     "dup": true
+    },
+    {
+     "date": "2026-12-03",
+     "no": 10877,
+     "name": "Choose Your Ultimate Pack III",
+     "list": 10200,
+     "price": 5100,
+     "cur": "펄",
+     "disc": 50,
+     "end": "2026-12-17",
+     "limit": "가문당 주간 5회",
+     "items": [],
+     "bonus": [
+      [
+       "[Event] Dim Origin of Dark Hunger",
+       5
+      ]
+     ],
+     "pick": 1,
+     "options": [
+      [
+       "[이벤트] 프리미엄 의상 선택 상자",
+       3
+      ],
+      [
+       "궁극의 프리미엄 강화 상자",
+       2
+      ]
+     ],
+     "dup": true
+    },
+    {
+     "date": "2026-12-03",
+     "no": 10877,
+     "name": "[500 Pearls] Wizard Gosphy",
+     "list": null,
+     "price": 500,
+     "cur": "펄",
+     "disc": null,
+     "end": "2026-12-17",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Wizard Gosphy",
+       1
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-12-03",
+     "no": 10877,
+     "name": "[500 Pearls] Choose Your Endless Journey Box",
+     "list": null,
+     "price": 500,
+     "cur": "펄",
+     "disc": null,
+     "end": "2026-12-17",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Choose Your Endless Journey Box",
+       1
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-12-03",
+     "no": 10877,
+     "name": "[500 Pearls] Inventory +16 Expansion Coupon",
+     "list": null,
+     "price": 500,
+     "cur": "펄",
+     "disc": null,
+     "end": "2026-12-17",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Inventory +16 Expansion Coupon",
+       1
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-12-03",
+     "no": 10877,
+     "name": "[500 Pearls] Choose Your Skill Change Coupon Box x4",
+     "list": null,
+     "price": 500,
+     "cur": "펄",
+     "disc": null,
+     "end": "2026-12-17",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Choose Your Skill Change Coupon Box",
+       4
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-12-03",
+     "no": 10877,
+     "name": "[500 Pearls] Sweet Premium Enhancement Box",
+     "list": null,
+     "price": 500,
+     "cur": "펄",
+     "disc": null,
+     "end": "2026-12-17",
+     "limit": "가문당 3회",
+     "items": [
+      [
+       "달콤한 프리미엄 강화 상자",
+       1
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-12-03",
+     "no": 10877,
+     "name": "[500 Pearls] Rare Cron Stone Bundle x2",
+     "list": null,
+     "price": 500,
+     "cur": "펄",
+     "disc": null,
+     "end": "2026-12-17",
+     "limit": "가문당 3회",
+     "items": [
+      [
+       "진귀한 크론석 꾸러미",
+       2
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-12-03",
+     "no": 10877,
+     "name": "[500 Pearls] Intriguing Adventure Box x8",
+     "list": null,
+     "price": 500,
+     "cur": "펄",
+     "disc": null,
+     "end": "2026-12-17",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "신기한 모험 상자",
+       8
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-12-03",
+     "no": 10877,
+     "name": "[500 Pearls] Gleaming Adventure Box x4",
+     "list": null,
+     "price": 500,
+     "cur": "펄",
+     "disc": null,
+     "end": "2026-12-17",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "눈부신 모험 상자",
+       4
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-12-03",
+     "no": 10877,
+     "name": "[500 Pearls] Item Brand Spell Stone x5",
+     "list": null,
+     "price": 500,
+     "cur": "펄",
+     "disc": null,
+     "end": "2026-12-17",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Item Brand Spell Stone",
+       5
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-12-03",
+     "no": 10877,
+     "name": "[500 Pearls] Tears of the Star x20",
+     "list": null,
+     "price": 500,
+     "cur": "펄",
+     "disc": null,
+     "end": "2026-12-17",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Tears of the Star",
+       20
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-12-03",
+     "no": 10877,
+     "name": "[500 Pearls] Choose Your Resplendent Storage Box x6",
+     "list": null,
+     "price": 500,
+     "cur": "펄",
+     "disc": null,
+     "end": "2026-12-17",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Choose Your Resplendent Storage Box",
+       6
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-12-03",
+     "no": 10877,
+     "name": "[500 Pearls] Artisan's Memory x100",
+     "list": null,
+     "price": 500,
+     "cur": "펄",
+     "disc": null,
+     "end": "2026-12-17",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Artisan's Memory",
+       100
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-12-03",
+     "no": 10877,
+     "name": "[Best Collection 2026] [50% Off] Value Pack (30 Days)",
+     "list": 1500,
+     "price": 750,
+     "cur": "펄",
+     "disc": 50,
+     "end": "2026-12-31",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Value Pack (30 Days)",
+       1
+      ]
+     ],
+     "bonus": []
+    }
+   ]
+  },
+  "10861": {
+   "title": "Pearl Shop Update - November 26, 2026",
+   "date": "2026-11-26",
+   "items": [
+    {
+     "date": "2026-11-26",
+     "no": 10861,
+     "name": "[1 Week] [Black Friday] Adventure Support Lucky Box",
+     "list": null,
+     "price": 290,
+     "cur": "펄",
+     "disc": null,
+     "end": "2026-12-03",
+     "limit": "가문당 주간 1회",
+     "items": [
+      [
+       "Adventure Support Lucky Box",
+       1
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-11-26",
+     "no": 10861,
+     "name": "[1 Week] [2 Coupons] Ultimate Choose Your Coupon Pack",
+     "list": 6156,
+     "price": 1539,
+     "cur": "펄",
+     "disc": 75,
+     "end": "2026-12-03",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "궁극의 프리미엄 강화 상자",
+       1
+      ],
+      [
+       "영롱한 여정의 선택 상자",
+       1
+      ]
+     ],
+     "bonus": [],
+     "pick": 2,
+     "options": [
+      [
+       "Black Pearl-Adorned Bundle 30% DC Coupon",
+       1
+      ],
+      [
+       "Premium Outfit Pack 30% DC Coupon",
+       1
+      ],
+      [
+       "할인 20% 쿠폰",
+       1
+      ]
+     ],
+     "dup": false
+    },
+    {
+     "date": "2026-11-26",
+     "no": 10861,
+     "name": "[1 Week] Black Pearl-Adorned Bundle x20",
+     "list": 41600,
+     "price": 12480,
+     "cur": "펄",
+     "disc": 70,
+     "end": "2026-12-03",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "검은 진주 장식 꾸러미",
+       20
+      ]
+     ],
+     "bonus": [
+      [
+       "Black Pearl-Adorned Bundle 20% DC Coupon",
+       1
+      ]
+     ]
+    },
+    {
+     "date": "2026-11-26",
+     "no": 10861,
+     "name": "[STEP 1] Triple Artisan Pack",
+     "list": 7182,
+     "price": 2872,
+     "cur": "펄",
+     "disc": 60,
+     "end": "2026-12-10",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "장인의 프리미엄 강화 상자",
+       3
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-11-26",
+     "no": 10861,
+     "name": "[STEP 2] Triple Master Pack",
+     "list": 20400,
+     "price": 6120,
+     "cur": "펄",
+     "disc": 70,
+     "end": "2026-12-10",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "명장의 프리미엄 강화 상자",
+       3
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-11-26",
+     "no": 10861,
+     "name": "[STEP 3] Triple Guru Pack",
+     "list": 40800,
+     "price": 8160,
+     "cur": "펄",
+     "disc": 80,
+     "end": "2026-12-10",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "도인의 프리미엄 강화 상자",
+       3
+      ]
+     ],
+     "bonus": [
+      [
+       "할인 30% 쿠폰",
+       1
+      ]
+     ]
+    },
+    {
+     "date": "2026-11-26",
+     "no": 10861,
+     "name": "[Black Friday] Combat Support Pack",
+     "list": 2436,
+     "price": 1218,
+     "cur": "펄",
+     "disc": 50,
+     "end": "2026-12-10",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Blessing of Old Moon Pack (7 Days)",
+       1
+      ],
+      [
+       "Crystal Restore Count Coupon (1 Time)",
+       1
+      ]
+     ],
+     "bonus": [
+      [
+       "Choose Your Combat/Life Scroll Box",
+       1
+      ],
+      [
+       "Elion's Blessing",
+       10
+      ],
+      [
+       "Blessing of Old Moon Scroll",
+       3
+      ]
+     ]
+    },
+    {
+     "date": "2026-11-26",
+     "no": 10861,
+     "name": "[Black Friday] Adventure Support Pack",
+     "list": 3500,
+     "price": 1400,
+     "cur": "펄",
+     "disc": 60,
+     "end": "2026-12-10",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Choose Your Maid Box",
+       2
+      ],
+      [
+       "Choose Your Resplendent Storage Box",
+       1
+      ],
+      [
+       "Inventory +4 Expansion Coupon",
+       1
+      ],
+      [
+       "[Event] Choose Your Skill Change Coupon Box",
+       2
+      ]
+     ],
+     "bonus": [
+      [
+       "Choose Your Combat/Life Scroll Box",
+       1
+      ],
+      [
+       "Elion's Blessing",
+       10
+      ]
+     ]
+    },
+    {
+     "date": "2026-11-26",
+     "no": 10861,
+     "name": "[Black Friday] Choose Your Landscape Paint Box x50",
+     "list": 7500,
+     "price": 6000,
+     "cur": "펄",
+     "disc": 20,
+     "end": "2026-12-10",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Choose Your Landscape Paint Box",
+       50
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-11-26",
+     "no": 10861,
+     "name": "[Black Friday] Energy Tonic (XL) x33",
+     "list": 1800,
+     "price": 900,
+     "cur": "펄",
+     "disc": 50,
+     "end": "2026-12-10",
+     "limit": "가문당 3회",
+     "items": [
+      [
+       "Energy Tonic (XL)",
+       33
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-11-26",
+     "no": 10861,
+     "name": "[Black Friday] Travel Support Pack",
+     "list": 3565,
+     "price": 1782,
+     "cur": "펄",
+     "disc": 50,
+     "end": "2026-12-10",
+     "limit": "가문당 3회",
+     "items": [
+      [
+       "따스한 여정의 선택 상자",
+       3
+      ],
+      [
+       "영롱한 여정의 선택 상자",
+       1
+      ],
+      [
+       "Choose Your Endless Journey Box",
+       1
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-11-26",
+     "no": 10861,
+     "name": "[Black Friday] Captain's Medallion x1",
+     "list": 500,
+     "price": 250,
+     "cur": "펄",
+     "disc": 50,
+     "end": "2026-12-10",
+     "limit": "가문당 5회",
+     "items": [
+      [
+       "Captain's Medallion",
+       1
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-11-26",
+     "no": 10861,
+     "name": "[Black Friday] All-in-One Mount Pack",
+     "list": 6650,
+     "price": 3325,
+     "cur": "펄",
+     "disc": 50,
+     "end": "2026-12-10",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Choose Your Own Horse Gear Set Box",
+       1
+      ],
+      [
+       "Mount Skill Change Coupon",
+       5
+      ],
+      [
+       "Mount All Skill Training Coupon",
+       1
+      ],
+      [
+       "Reset Mount Growth",
+       1
+      ]
+     ],
+     "bonus": [
+      [
+       "Courser's Aura",
+       5
+      ],
+      [
+       "Mount Brand Spell Stone",
+       1
+      ],
+      [
+       "[Event] Today's Fine Steed Training Box",
+       1
+      ]
+     ]
+    },
+    {
+     "date": "2026-11-26",
+     "no": 10861,
+     "name": "[Black Friday] Mega Mount Skill Change Coupons",
+     "list": 12500,
+     "price": 6250,
+     "cur": "펄",
+     "disc": 50,
+     "end": "2026-12-10",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Mount Skill Change Coupon",
+       50
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-11-26",
+     "no": 10861,
+     "name": "[Black Friday] Mega Pet Skill Change Coupons",
+     "list": 7500,
+     "price": 3750,
+     "cur": "펄",
+     "disc": 50,
+     "end": "2026-12-10",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Pet Skill Change Coupon",
+       30
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-11-26",
+     "no": 10861,
+     "name": "[Black Friday] Mega Elion's Tear Pack",
+     "list": 2250,
+     "price": 1125,
+     "cur": "펄",
+     "disc": 50,
+     "end": "2026-12-10",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Elion's Tear",
+       50
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-11-26",
+     "no": 10861,
+     "name": "[Black Friday] Mega Megaphone Pack",
+     "list": 250,
+     "price": 125,
+     "cur": "펄",
+     "disc": 50,
+     "end": "2026-12-10",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Megaphone",
+       50
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-11-26",
+     "no": 10861,
+     "name": "[Black Friday] Mega Mount Skill Selections",
+     "list": 15500,
+     "price": 7750,
+     "cur": "펄",
+     "disc": 50,
+     "end": "2026-12-10",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Mount Skill Selection Coupon",
+       5
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-11-26",
+     "no": 10861,
+     "name": "[Black Friday] Mega Premium Horse Makeovers",
+     "list": 9000,
+     "price": 4500,
+     "cur": "펄",
+     "disc": 50,
+     "end": "2026-12-10",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Premium Horse Appearance Change Coupon",
+       10
+      ]
+     ],
+     "bonus": []
+    }
+   ]
+  },
+  "10832": {
+   "title": "Pearl Shop Update - November 19, 2026",
+   "date": "2026-11-19",
+   "items": [
+    {
+     "date": "2026-11-19",
+     "no": 10832,
+     "name": "Triple Aureon Pack",
+     "list": 6600,
+     "price": 5610,
+     "cur": "펄",
+     "disc": 15,
+     "end": "2026-12-03",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Aureon Outfit Box",
+       3
+      ]
+     ],
+     "bonus": [
+      [
+       "고결한 서약의 인장",
+       3
+      ]
+     ]
+    },
+    {
+     "date": "2026-11-19",
+     "no": 10832,
+     "name": "Premium Aureon Pack",
+     "list": 13400,
+     "price": 9380,
+     "cur": "펄",
+     "disc": 30,
+     "end": "2026-12-03",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "[이벤트] 프리미엄 의상 선택 상자",
+       2
+      ],
+      [
+       "Aureon Outfit Box",
+       3
+      ]
+     ],
+     "bonus": [
+      [
+       "고결한 서약의 인장",
+       3
+      ]
+     ]
+    },
+    {
+     "date": "2026-11-19",
+     "no": 10832,
+     "name": "Choose Your Triple Plate Armor Pack",
+     "list": 6600,
+     "price": 4620,
+     "cur": "펄",
+     "disc": 30,
+     "end": "2026-12-03",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Aureon Outfit Box",
+       1
+      ],
+      [
+       "Outfit box of your choice",
+       2
+      ]
+     ],
+     "bonus": [
+      [
+       "고결한 서약의 인장",
+       1
+      ]
+     ]
+    },
+    {
+     "date": "2026-11-19",
+     "no": 10832,
+     "name": "Aureon Bundle",
+     "list": null,
+     "price": 2500,
+     "cur": "펄",
+     "disc": null,
+     "end": "2026-12-03",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "아우레온 꾸러미",
+       1
+      ]
+     ],
+     "bonus": [
+      [
+       "고결한 서약의 인장",
+       1
+      ]
+     ]
+    },
+    {
+     "date": "2026-11-19",
+     "no": 10832,
+     "name": "[Kind Gesture] Transcended Aureon Pack",
+     "list": 38100,
+     "price": 34290,
+     "cur": "펄",
+     "disc": 10,
+     "end": "2026-12-03",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "초월의 프리미엄 강화 상자",
+       3
+      ],
+      [
+       "아우레온 꾸러미",
+       3
+      ]
+     ],
+     "bonus": [
+      [
+       "고결한 서약의 인장",
+       7
+      ],
+      [
+       "[Kind Gesture] Seal of the Noble Oath",
+       1
+      ]
+     ]
+    },
+    {
+     "date": "2026-11-19",
+     "no": 10832,
+     "name": "Deca Premium Outfit Pack",
+     "list": 34000,
+     "price": 13600,
+     "cur": "펄",
+     "disc": 60,
+     "end": "2026-12-03",
+     "limit": "가문당 10회",
+     "items": [
+      [
+       "[이벤트] 프리미엄 의상 선택 상자",
+       10
+      ]
+     ],
+     "bonus": [
+      [
+       "Apparel 20% DC Coupon",
+       1
+      ]
+     ]
+    },
+    {
+     "date": "2026-11-19",
+     "no": 10832,
+     "name": "Quadra Premium Outfit Pack",
+     "list": 13600,
+     "price": 6120,
+     "cur": "펄",
+     "disc": 55,
+     "end": "2026-12-03",
+     "limit": "가문당 10회",
+     "items": [
+      [
+       "[이벤트] 프리미엄 의상 선택 상자",
+       4
+      ]
+     ],
+     "bonus": [
+      [
+       "Apparel 20% DC Coupon",
+       1
+      ]
+     ]
+    },
+    {
+     "date": "2026-11-19",
+     "no": 10832,
+     "name": "[Aureon] [65% Off] Transcended Premium Enhancement Box",
+     "list": 10200,
+     "price": 3570,
+     "cur": "펄",
+     "disc": 65,
+     "end": "2026-12-03",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "초월의 프리미엄 강화 상자",
+       1
+      ]
+     ],
+     "bonus": [
+      [
+       "고결한 서약의 인장",
+       1
+      ]
+     ]
+    },
+    {
+     "date": "2026-11-19",
+     "no": 10832,
+     "name": "[Aureon] [65% Off] Ultimate Premium Enhancement Box",
+     "list": 5130,
+     "price": 1795,
+     "cur": "펄",
+     "disc": 65,
+     "end": "2026-12-03",
+     "limit": "가문당 2회",
+     "items": [
+      [
+       "궁극의 프리미엄 강화 상자",
+       1
+      ]
+     ],
+     "bonus": [
+      [
+       "고결한 서약의 인장",
+       1
+      ]
+     ]
+    },
+    {
+     "date": "2026-11-19",
+     "no": 10832,
+     "name": "[65% Off] Sweet Premium Enhancement Box",
+     "list": 1710,
+     "price": 598,
+     "cur": "펄",
+     "disc": 65,
+     "end": "2026-12-03",
+     "limit": "가문당 3회",
+     "items": [
+      [
+       "달콤한 프리미엄 강화 상자",
+       1
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-11-19",
+     "no": 10832,
+     "name": "[Black Friday] Blessing of Old Moon Pack (90 Days)",
+     "list": 19500,
+     "price": 9750,
+     "cur": "펄",
+     "disc": 50,
+     "end": "2026-12-03",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Blessing of Old Moon Pack (90 Days)",
+       1
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-11-19",
+     "no": 10832,
+     "name": "[Black Friday] Value Pack (90 Days)",
+     "list": 4500,
+     "price": 2700,
+     "cur": "펄",
+     "disc": 40,
+     "end": "2026-12-03",
+     "limit": "가문당 2회",
+     "items": [
+      [
+       "Value Pack (90 Days)",
+       1
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-11-19",
+     "no": 10832,
+     "name": "[Black Friday] Blessing of Kamasylve (90 Days)",
+     "list": 7500,
+     "price": 4500,
+     "cur": "펄",
+     "disc": 40,
+     "end": "2026-12-03",
+     "limit": "가문당 2회",
+     "items": [
+      [
+       "Blessing of Kamasylve (90 Days)",
+       1
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-11-19",
+     "no": 10832,
+     "name": "[Black Friday] Secret Book of Old Moon (90 Days)",
+     "list": 7500,
+     "price": 4500,
+     "cur": "펄",
+     "disc": 40,
+     "end": "2026-12-03",
+     "limit": "가문당 2회",
+     "items": [
+      [
+       "Secret Book of Old Moon (90 Days)",
+       1
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-11-19",
+     "no": 10832,
+     "name": "Combat Focus Pack",
+     "list": null,
+     "price": 1026,
+     "cur": "펄",
+     "disc": null,
+     "end": "2026-12-03",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "따스한 여정의 선택 상자",
+       2
+      ]
+     ],
+     "bonus": [
+      [
+       "Choose Your Combat Support Box",
+       3
+      ],
+      [
+       "[Event] Enhancement Help Kit V",
+       3
+      ],
+      [
+       "Choose Your Combat/Life Scroll Box",
+       1
+      ],
+      [
+       "Ellie's Magical Elixir",
+       2
+      ]
+     ]
+    },
+    {
+     "date": "2026-11-19",
+     "no": 10832,
+     "name": "Life Focus Pack",
+     "list": null,
+     "price": 1026,
+     "cur": "펄",
+     "disc": null,
+     "end": "2026-12-03",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "따스한 여정의 선택 상자",
+       2
+      ]
+     ],
+     "bonus": [
+      [
+       "[Event] Life Enhancement Help Kit III",
+       5
+      ],
+      [
+       "[Event] Giovan Grolin's Support Scroll",
+       20
+      ],
+      [
+       "Secret Book of Florin",
+       20
+      ],
+      [
+       "[Event] Lara's Warm Black Tea",
+       5
+      ],
+      [
+       "Fughar's Magical Elixir",
+       2
+      ]
+     ]
+    },
+    {
+     "date": "2026-11-19",
+     "no": 10832,
+     "name": "Fairy Name Change Coupon",
+     "list": 400,
+     "price": 200,
+     "cur": "펄",
+     "disc": 50,
+     "end": "2026-12-03",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Fairy Name Change Coupon",
+       1
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-11-19",
+     "no": 10832,
+     "name": "Pet Name Change Coupon",
+     "list": 200,
+     "price": 100,
+     "cur": "펄",
+     "disc": 50,
+     "end": "2026-12-03",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Pet Name Change Coupon",
+       1
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-11-19",
+     "no": 10832,
+     "name": "Character Name Transfer Coupon",
+     "list": 500,
+     "price": 250,
+     "cur": "펄",
+     "disc": 50,
+     "end": "2026-12-03",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Character Name Transfer Coupon",
+       1
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-11-19",
+     "no": 10832,
+     "name": "Family Name Change Coupon",
+     "list": 1000,
+     "price": 500,
+     "cur": "펄",
+     "disc": 50,
+     "end": "2026-12-03",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Family Name Change Coupon",
+       1
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-11-19",
+     "no": 10832,
+     "name": "Character Name Change Coupon",
+     "list": 1000,
+     "price": 500,
+     "cur": "펄",
+     "disc": 50,
+     "end": "2026-12-03",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Character Name Change Coupon",
+       1
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-11-19",
+     "no": 10832,
+     "name": "Guild Name Change Coupon",
+     "list": 3000,
+     "price": 1500,
+     "cur": "펄",
+     "disc": 50,
+     "end": "2026-12-03",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Guild Name Change Coupon",
+       1
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-11-19",
+     "no": 10832,
+     "name": "[1 Week] [2 Coupons] Blessing of Old Moon Pack (7 Days)",
+     "list": 1516,
+     "price": 758,
+     "cur": "펄",
+     "disc": 50,
+     "end": "2026-11-26",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Blessing of Old Moon Pack (7 Days)",
+       1
+      ]
+     ],
+     "bonus": [],
+     "pick": 2,
+     "options": [
+      [
+       "Black Pearl-Adorned Bundle 30% DC Coupon",
+       1
+      ],
+      [
+       "Premium Outfit Pack 30% DC Coupon",
+       1
+      ],
+      [
+       "Temp. Buff 15% DC Coupon",
+       1
+      ],
+      [
+       "Function 20% DC Coupon",
+       1
+      ]
+     ],
+     "dup": false
     }
    ]
   }
@@ -971,7 +2521,18 @@
   "슈다드 글로리에 무기, 의상 프리미엄 상자": "Glorious Shudad Premium Outfit Box",
   "찬란한 보화의 함": "Radiant Treasure Chest",
   "베네실/카르키 : 신의 꾸러미": "Venecil/Karki: Steadyhand Bundle",
-  "데일리 스페셜 패스": "Daily Special Pass"
+  "데일리 스페셜 패스": "Daily Special Pass",
+  "아우레온 꾸러미": "Aureon Bundle",
+  "고결한 서약의 인장": "Seal of the Noble Oath",
+  "장인의 프리미엄 강화 상자": "Artisan's Premium Enhancement Box",
+  "명장의 프리미엄 강화 상자": "Master's Premium Enhancement Box",
+  "도인의 프리미엄 강화 상자": "Guru's Premium Enhancement Box",
+  "검은 진주 장식 꾸러미": "Black Pearl-Adorned Bundle",
+  "진귀한 크론석 꾸러미": "Rare Cron Stone Bundle",
+  "신기한 모험 상자": "Intriguing Adventure Box",
+  "눈부신 모험 상자": "Gleaming Adventure Box",
+  "할인 15% 쿠폰": "15% Discount Coupon",
+  "할인 20% 쿠폰": "20% Discount Coupon"
  },
  "regular": [
   [
@@ -995,5 +2556,11 @@
    23400
   ]
  ],
- "updated": "2026-12-24 14:20"
+ "updated": "2026-12-24 14:40",
+ "unit": {
+  "Adventure Support Lucky Box": [
+   221.5,
+   "probability table (NA)"
+  ]
+ }
 }

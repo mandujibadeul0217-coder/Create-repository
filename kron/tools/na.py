@@ -35,8 +35,8 @@ SWAPS = [
     ("이미 산 상품은 구매 목록에서 체크하면 빼고 다시 계산합니다. 목록에 없는 상품은 아래 표에 산 횟수를 적으면 됩니다.", "Already bought something? Check it in the list and it will be left out and recalculated. For products not in the list, enter how many you bought in the table below."),
     ("<h2>금액을 줄이면</h2>", "<h2>If you spend less</h2>"),
     ("<h2>금액별 최대 크론석</h2>", "<h2>Max Cron Stones by budget</h2>"),
-    (re.compile(r'<div class="tabs" role="tablist">.*?</div>\n<div id="now" role="tabpanel" aria-labelledby="t1">'), '<h2>Efficiency of products on sale now</h2>\n<div id="now">'),
-    ('<div id="log" role="tabpanel" aria-labelledby="t2" hidden></div>\n', ""),
+    ("지금 파는 상품 효율</button>", "On sale now</button>"),
+    ("펄상점 판매 기록</button>", "Past month</button>"),
     ("<h2>계산 기준</h2>", "<h2>How it is calculated</h2>"),
     # 스크립트: 단위와 이름
     ('KEY="kron_calc",MAX=5000000', 'KEY="kron_calc_na",MAX=2000000'),
@@ -103,14 +103,19 @@ SWAPS = [
     ('<th>상품</th><th class="num opt2">정가</th><th class="num">할인</th><th class="num">판매가</th><th class="num">크론석</th><th class="num">1,000펄당</th><th>판매 종료</th><th class="num">산 횟수</th></tr></thead><tbody>\'\n', '<th>Product</th><th class="num opt2">List price</th><th class="num">Off</th><th class="num">Price</th><th class="num">Cron Stones</th><th class="num">Per 1,000 Pearls</th><th>Until</th><th class="num">Bought</th></tr></thead><tbody>\'\n'),
     ("fmt(o.price)+'펄</td>", "fmt(o.price)+'</td>"),
     ('<th>펄 상자</th><th class="num opt2"></th><th class="num"></th><th class="num">판매가</th><th class="num">크론석</th><th class="num">1만 원당 펄</th><th>판매 종료</th><th class="num">산 횟수</th>', '<th>Pearl Boxes</th><th class="num opt2"></th><th class="num"></th><th class="num">Price</th><th class="num">Cron Stones</th><th class="num">Pearls per $10</th><th>Until</th><th class="num">Bought</th>'),
-    (re.compile(r'function log\(\)\{.*?\n\}\n'), ""),
+    ("<span>상품 '+v.items.length+'개</span>", "<span>'+v.items.length+' products</span>"),
+    ('<th>상품</th><th class="num">정가</th><th class="num">할인</th><th class="num">판매가</th><th>판매 기간</th><th>구매 제한</th>', '<th>Product</th><th class="num">List price</th><th class="num">Off</th><th class="num">Price</th><th>Sale period</th><th>Limit</th>'),
+    ('var u=p.cur==="펄"?"펄":"원",c=contents(p)', 'var c=contents(p)'),
+    ('(p.price?fmt(p.price)+u:"-")', '(p.cur==="펄"?fmt(p.price):usd(p.price))'),
+    ('esc(p.limit||"-")', 'p.limit.replace(/\\D/g,"")+(/주간/.test(p.limit)?" / week":"")'),
+    ("https://www.kr.playblackdesert.com/ko-KR/News/Detail?groupContentNo='+no+'&countryType=ko-KR\">공식 공지 보기", "https://www.naeu.playblackdesert.com/en-US/News/Detail?groupContentNo='+no+'&countryType=en-US\">Official notice"),
+    ("SHOP=shop;VAL=val;", "SHOP=shop;VAL=val;for(var u in shop.unit)VAL.unit[u]=shop.unit[u];"),
     (re.compile(r'function basis\(\)\{.*?\n\}\n'), None),
     ('" 펄 상점 기준"', '" Pearl Shop (NA/EU)"'),
     ("'+fmt(w/1e4)+'만</button>'", "'+usd(w)+'</button>'"),
     ('var w=+this.value.replace(/\\D/g,"");this.value=w?fmt(w):"";setWon(w,true)', 'var w=+this.value.replace(/\\D/g,"");this.value=w?fmt(w):"";setWon(w*1000,true)'),
     ('$("won").value=st.won?fmt(st.won):""', '$("won").value=st.won?fmt(st.won/1000):""'),
-    ('$("won").value=fmt(st.won);eff();log();', '$("won").value=fmt(st.won/1000);eff();'),
-    (re.compile(r' \[\["t1","now"\],\["t2","log"\]\]\.forEach\(.*?\n'), ""),
+    ('$("won").value=fmt(st.won);eff();log();', '$("won").value=fmt(st.won/1000);eff();log();'),
     ('get("../live.json', 'get("../../live.json'),
     ('get("data/shop.json"),get("data/values.json")', 'get("../data/shop_na.json"),get("../data/values.json")'),
     ("펄 상점 데이터를 불러오지 못했습니다. 새로고침해 주세요.", "Could not load the Pearl Shop data. Please refresh."),
@@ -123,11 +128,12 @@ BASIS = [
     "Random boxes use the average from the official probability tables (Transcended 4,470, Ultimate 2,055, Gilded Treasure Chest 851)",
     "Choose Your Premium Outfit Box = 993 Cron Stones (extraction)",
     "Awakened Gannicus's Mark = 100 Cron Stones",
+    "Venecil/Karki: Steadyhand Bundle = 1,319 Cron Stones (official probability table)",
     "Daily Special Pass = 3,693 Cron Stones, assuming the same rewards as the Korean server",
     "Pearl Box prices: $10 = 1,000, $30 = 3,200, $60 = 6,600, $100 = 11,500, $200 = 23,400 Pearls, with no purchase limit",
     "Discount coupons apply to the sale price, one per purchase. The 50% outfit coupon works on outfit products only",
     "Weekly-limited products count this week's limit only",
-    "Some boxes are not sold in Belgium and the Netherlands",
+    "NA and EU share the same Pearl Shop. Random boxes are not sold in Belgium and the Netherlands",
 ]
 
 
@@ -148,7 +154,7 @@ def main():
         if not n:
             raise SystemExit(f"index.html 문구가 바뀌어 변환 실패: {old}")
     page = re.sub(r"/\*.*?\*/", "", page, flags=re.S)
-    rest = [x for x in re.findall(r".{0,30}[가-힣].{0,30}", page) if "펄 상자(?: -" not in x and '=="펄"' not in x]
+    rest = [x for x in re.findall(r".{0,30}[가-힣].{0,30}", page) if "펄 상자(?: -" not in x and '=="펄"' not in x and '/주간/' not in x]
     if rest:
         raise SystemExit("번역 안 된 문구: " + "\n".join(rest))
     (KRON / "na").mkdir(exist_ok=True)
