@@ -109,7 +109,6 @@ SWAPS = [
     ('(p.price?fmt(p.price)+u:"-")', '(p.cur==="펄"?fmt(p.price):usd(p.price))'),
     ('esc(p.limit||"-")', 'p.limit.replace(/\\D/g,"")+(/주간/.test(p.limit)?" / week":"")'),
     ("https://www.kr.playblackdesert.com/ko-KR/News/Detail?groupContentNo='+no+'&countryType=ko-KR\">공식 공지 보기", "https://www.naeu.playblackdesert.com/en-US/News/Detail?groupContentNo='+no+'&countryType=en-US\">Official notice"),
-    ("SHOP=shop;VAL=val;", "SHOP=shop;VAL=val;for(var u in shop.unit)VAL.unit[u]=shop.unit[u];"),
     (re.compile(r'function basis\(\)\{.*?\n\}\n'), None),
     ('" 펄 상점 기준"', '" Pearl Shop (NA/EU)"'),
     ("'+fmt(w/1e4)+'만</button>'", "'+usd(w)+'</button>'"),
@@ -125,7 +124,7 @@ SWAPS = [
 BASIS = [
     "Items other than Cron Stones count as 0",
     "1 Cron Stone = 3 million silver",
-    "Random boxes use the average from the official probability tables (Transcended 4,470, Ultimate 2,055, Gilded Treasure Chest 851)",
+    "Random boxes use the average from the official probability tables, identical on NA/EU and KR (Transcended 4,470, Ultimate 2,055, Gilded Treasure Chest 851)",
     "Choose Your Premium Outfit Box = 993 Cron Stones (extraction)",
     "Awakened Gannicus's Mark = 100 Cron Stones",
     "Venecil/Karki: Steadyhand Bundle = 1,319 Cron Stones (official probability table)",

@@ -1535,7 +1535,7 @@
      "limit": "가문당 주간 1회",
      "items": [
       [
-       "Adventure Support Lucky Box",
+       "모험 지원 럭키 박스",
        1
       ]
      ],
@@ -2532,7 +2532,8 @@
   "신기한 모험 상자": "Intriguing Adventure Box",
   "눈부신 모험 상자": "Gleaming Adventure Box",
   "할인 15% 쿠폰": "15% Discount Coupon",
-  "할인 20% 쿠폰": "20% Discount Coupon"
+  "할인 20% 쿠폰": "20% Discount Coupon",
+  "모험 지원 럭키 박스": "Adventure Support Lucky Box"
  },
  "regular": [
   [
@@ -2556,11 +2557,5 @@
    23400
   ]
  ],
- "updated": "2026-12-24 14:40",
- "unit": {
-  "Adventure Support Lucky Box": [
-   221.5,
-   "probability table (NA)"
-  ]
- }
+ "updated": "2026-12-24 14:40"
 }
