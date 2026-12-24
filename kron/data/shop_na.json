@@ -1,5 +1,502 @@
 {
  "notices": {
+  "11004": {
+   "title": "Pearl Shop Update - December 24, 2026",
+   "date": "2026-12-24",
+   "items": [
+    {
+     "date": "2026-12-24",
+     "no": 11004,
+     "name": "[30% DC Coupon] Special Pearl Box",
+     "list": null,
+     "price": 200000,
+     "cur": "Acoin",
+     "disc": null,
+     "end": "2027-01-07",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "펄 상자 - 20000+3400개",
+       1
+      ]
+     ],
+     "bonus": [
+      [
+       "할인 30% 쿠폰",
+       1
+      ],
+      [
+       "Loyalties",
+       10700
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-24",
+     "no": 11004,
+     "name": "[Blessing of Cron Stones] Special Pearl Box I",
+     "list": null,
+     "price": 100000,
+     "cur": "Acoin",
+     "disc": null,
+     "end": "2027-01-07",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "펄 상자 - 10000+1500개",
+       1
+      ]
+     ],
+     "bonus": [
+      [
+       "크론석의 축복(15일)",
+       1
+      ],
+      [
+       "할인 20% 쿠폰",
+       1
+      ],
+      [
+       "Loyalties",
+       5200
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-24",
+     "no": 11004,
+     "name": "[Blessing of Cron Stones] Special Pearl Box II",
+     "list": null,
+     "price": 60000,
+     "cur": "Acoin",
+     "disc": null,
+     "end": "2027-01-07",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "펄 상자 - 6000+600개",
+       1
+      ]
+     ],
+     "bonus": [
+      [
+       "크론석의 축복(7일)",
+       1
+      ],
+      [
+       "할인 10% 쿠폰",
+       1
+      ],
+      [
+       "Loyalties",
+       3000
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-24",
+     "no": 11004,
+     "name": "Blacksmith's Workshop Box x100",
+     "list": 46500,
+     "price": 34875,
+     "cur": "펄",
+     "disc": 25,
+     "end": "2027-01-07",
+     "limit": "가문당 2회",
+     "items": [
+      [
+       "대장장이의 공방 상자",
+       100
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-12-24",
+     "no": 11004,
+     "name": "Blacksmith's Workshop Box x75",
+     "list": 34875,
+     "price": 27900,
+     "cur": "펄",
+     "disc": 20,
+     "end": "2027-01-07",
+     "limit": "가문당 주간 15회",
+     "items": [
+      [
+       "대장장이의 공방 상자",
+       75
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-12-24",
+     "no": 11004,
+     "name": "Blacksmith's Workshop Box x50",
+     "list": 23250,
+     "price": 18600,
+     "cur": "펄",
+     "disc": 20,
+     "end": "2027-01-07",
+     "limit": "가문당 주간 15회",
+     "items": [
+      [
+       "대장장이의 공방 상자",
+       50
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-12-24",
+     "no": 11004,
+     "name": "Blacksmith's Workshop Box x20",
+     "list": 9300,
+     "price": 7440,
+     "cur": "펄",
+     "disc": 20,
+     "end": "2027-01-07",
+     "limit": "가문당 주간 15회",
+     "items": [
+      [
+       "대장장이의 공방 상자",
+       20
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-12-24",
+     "no": 11004,
+     "name": "Blacksmith's Workshop Box",
+     "list": null,
+     "price": 465,
+     "cur": "펄",
+     "disc": null,
+     "end": "2027-01-07",
+     "limit": "가문당 9999회",
+     "items": [
+      [
+       "대장장이의 공방 상자",
+       1
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-12-24",
+     "no": 11004,
+     "name": "[5+5] Blacksmith's Workshop Box",
+     "list": null,
+     "price": 2325,
+     "cur": "펄",
+     "disc": null,
+     "end": "2027-01-07",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "대장장이의 공방 상자",
+       5
+      ]
+     ],
+     "bonus": [
+      [
+       "대장장이의 공방 상자",
+       5
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-24",
+     "no": 11004,
+     "name": "[Best Collection 2026] Thanks for Adventuring Pack",
+     "list": 5105,
+     "price": 1531,
+     "cur": "펄",
+     "disc": 70,
+     "end": "2026-12-31",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "[이벤트] 프리미엄 의상 선택 상자",
+       1
+      ],
+      [
+       "[Event] Choose Your 7-Day Box",
+       1
+      ],
+      [
+       "Artisan's Memory",
+       50
+      ]
+     ],
+     "bonus": [
+      [
+       "Magical Elixir Box",
+       1
+      ],
+      [
+       "Choose Your Combat Support Box",
+       3
+      ],
+      [
+       "[Event] Enhancement Help Kit V",
+       1
+      ],
+      [
+       "[Event] Life Enhancement Help Kit III",
+       1
+      ],
+      [
+       "할인 30% 쿠폰",
+       1
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-24",
+     "no": 11004,
+     "name": "[Best Collection 2026] Radiant Adventure Pack",
+     "list": 21066,
+     "price": 3159,
+     "cur": "펄",
+     "disc": 85,
+     "end": "2026-12-31",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "초월의 프리미엄 강화 상자",
+       1
+      ],
+      [
+       "[이벤트] 프리미엄 의상 선택 상자",
+       1
+      ],
+      [
+       "Artisan's Memory",
+       226
+      ],
+      [
+       "Valks' Cry",
+       26
+      ],
+      [
+       "Elion's Blessing",
+       26
+      ]
+     ],
+     "bonus": [
+      [
+       "[Event] Dim Origin of Dark Hunger",
+       26
+      ],
+      [
+       "Advice of Valks (+200) Box",
+       1
+      ],
+      [
+       "Choose Your Combat Support Box",
+       3
+      ],
+      [
+       "Choose Your Combat/Life Scroll Box",
+       1
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-24",
+     "no": 11004,
+     "name": "[Best Collection 2026] Choose Your Costume Box",
+     "list": 2200,
+     "price": 1540,
+     "cur": "펄",
+     "disc": 30,
+     "end": "2026-12-31",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Choose Your Costume Box",
+       1
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-12-24",
+     "no": 11004,
+     "name": "Choose Your Snowy Pet Pack",
+     "list": 2200,
+     "price": 1320,
+     "cur": "펄",
+     "disc": 40,
+     "end": "2027-01-07",
+     "limit": "가문당 1회",
+     "items": [],
+     "bonus": [
+      [
+       "Pet Appearance Change Coupon",
+       2
+      ],
+      [
+       "Kanpacho's Organic Feed",
+       30
+      ]
+     ],
+     "pick": 2,
+     "options": [
+      [
+       "Arctic Fox",
+       1
+      ],
+      [
+       "Polar Bear",
+       1
+      ],
+      [
+       "Lost Penguin",
+       1
+      ],
+      [
+       "Snowkid",
+       1
+      ],
+      [
+       "Snowflake Reindeer",
+       1
+      ],
+      [
+       "Snowlight Lynx",
+       1
+      ],
+      [
+       "Carmadun Owl",
+       1
+      ]
+     ],
+     "dup": true
+    },
+    {
+     "date": "2026-12-24",
+     "no": 11004,
+     "name": "Triple Gosphy",
+     "list": 4950,
+     "price": 2970,
+     "cur": "펄",
+     "disc": 40,
+     "end": "2027-01-07",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "[Pet] Wizard Gosphy",
+       3
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-12-24",
+     "no": 11004,
+     "name": "Sweet Travel Support Pack",
+     "list": 7406,
+     "price": 2221,
+     "cur": "펄",
+     "disc": 70,
+     "end": "2027-01-07",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "달콤한 프리미엄 강화 상자",
+       3
+      ],
+      [
+       "영롱한 여정의 선택 상자",
+       1
+      ],
+      [
+       "Sealed Rare Book of Combat (15 Days)",
+       1
+      ]
+     ],
+     "bonus": [
+      [
+       "Choose Your Combat/Life Scroll Box",
+       1
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-24",
+     "no": 11004,
+     "name": "Fairy's Blessing Pack",
+     "list": 1250,
+     "price": 750,
+     "cur": "펄",
+     "disc": 40,
+     "end": "2027-01-07",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Theiah's Orb",
+       5
+      ]
+     ],
+     "bonus": [
+      [
+       "Laila's Petal",
+       50
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-24",
+     "no": 11004,
+     "name": "[STEP 1] Blacksmith's Workshop Box x25",
+     "list": 11625,
+     "price": 8718,
+     "cur": "펄",
+     "disc": 25,
+     "end": "2027-01-07",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "대장장이의 공방 상자",
+       25
+      ]
+     ],
+     "bonus": [],
+     "noCoupon": true
+    },
+    {
+     "date": "2026-12-24",
+     "no": 11004,
+     "name": "[STEP 2] [1+1] Special Pearl Box",
+     "list": null,
+     "price": 60000,
+     "cur": "Acoin",
+     "disc": null,
+     "end": "2027-01-07",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "펄 상자 - 6000+600개",
+       1
+      ]
+     ],
+     "bonus": [
+      [
+       "펄 상자 - 6000+600개",
+       1
+      ],
+      [
+       "Loyalties",
+       3000
+      ]
+     ],
+     "need": "[STEP 1]"
+    }
+   ]
+  },
   "10969": {
    "title": "Pearl Shop Update - December 17, 2026",
    "date": "2026-12-17",
@@ -2533,7 +3030,11 @@
   "눈부신 모험 상자": "Gleaming Adventure Box",
   "할인 15% 쿠폰": "15% Discount Coupon",
   "할인 20% 쿠폰": "20% Discount Coupon",
-  "모험 지원 럭키 박스": "Adventure Support Lucky Box"
+  "모험 지원 럭키 박스": "Adventure Support Lucky Box",
+  "크론석의 축복(15일)": "Blessing of Cron Stones (15 Days)",
+  "크론석의 축복(7일)": "Blessing of Cron Stones (7 Days)",
+  "대장장이의 공방 상자": "Blacksmith's Workshop Box",
+  "할인 10% 쿠폰": "10% Discount Coupon"
  },
  "regular": [
   [
@@ -2557,5 +3058,5 @@
    23400
   ]
  ],
- "updated": "2026-12-24 14:40"
+ "updated": "2026-12-24 20:35"
 }
