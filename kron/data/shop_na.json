@@ -1,0 +1,999 @@
+{
+ "notices": {
+  "10969": {
+   "title": "Pearl Shop Update - December 17, 2026",
+   "date": "2026-12-17",
+   "items": [
+    {
+     "date": "2026-12-17",
+     "no": 10969,
+     "name": "[1+10] Special Pearl Box",
+     "list": null,
+     "price": 1000,
+     "cur": "Acoin",
+     "disc": null,
+     "end": "2026-12-31",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "펄 상자 - 100개",
+       1
+      ]
+     ],
+     "bonus": [
+      [
+       "펄 상자 - 1000개",
+       1
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-17",
+     "no": 10969,
+     "name": "Premium Venecil/Karki: Steadyhand Outfit",
+     "list": 13400,
+     "price": 9380,
+     "cur": "펄",
+     "disc": 30,
+     "end": "2026-12-31",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "[이벤트] 프리미엄 의상 선택 상자",
+       2
+      ],
+      [
+       "Venecil/Karki: Steadyhand Outfit Box",
+       3
+      ]
+     ],
+     "bonus": [
+      [
+       "[Title] Moe Moe Kyun!",
+       1
+      ],
+      [
+       "[Social Action] I Heart You",
+       3
+      ]
+     ],
+     "outfit": true
+    },
+    {
+     "date": "2026-12-17",
+     "no": 10969,
+     "name": "Venecil/Karki: Steadyhand Bundle",
+     "list": null,
+     "price": 2500,
+     "cur": "펄",
+     "disc": null,
+     "end": "2026-12-31",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "베네실/카르키 : 신의 꾸러미",
+       1
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-12-17",
+     "no": 10969,
+     "name": "[Agent] All-in-One Awakening Pack",
+     "list": 5942,
+     "price": 4159,
+     "cur": "펄",
+     "disc": 30,
+     "end": "2026-12-31",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "[이벤트] 프리미엄 의상 선택 상자",
+       1
+      ],
+      [
+       "Blessing of Old Moon Pack (7 Days)",
+       1
+      ],
+      [
+       "영롱한 여정의 선택 상자",
+       1
+      ]
+     ],
+     "bonus": [
+      [
+       "각성한 가니쿠스의 인장",
+       2
+      ],
+      [
+       "Advice of Valks (+200) Box",
+       1
+      ],
+      [
+       "Choose Your Combat Support Box",
+       3
+      ],
+      [
+       "[Event] Supreme Old Moon Scroll",
+       3
+      ],
+      [
+       "Patrigio's Pocket Watch",
+       1
+      ],
+      [
+       "할인 30% 쿠폰",
+       1
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-17",
+     "no": 10969,
+     "name": "[Agent] Choose Your Outfit Pack I",
+     "list": 4400,
+     "price": 3080,
+     "cur": "펄",
+     "disc": 30,
+     "end": "2026-12-31",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Outfit box of your choice",
+       2
+      ]
+     ],
+     "bonus": [
+      [
+       "각성한 가니쿠스의 인장",
+       1
+      ]
+     ],
+     "outfit": true
+    },
+    {
+     "date": "2026-12-17",
+     "no": 10969,
+     "name": "[Agent] Choose Your Outfit Pack II",
+     "list": 4400,
+     "price": 3080,
+     "cur": "펄",
+     "disc": 30,
+     "end": "2026-12-31",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Outfit box of your choice",
+       2
+      ]
+     ],
+     "bonus": [
+      [
+       "각성한 가니쿠스의 인장",
+       1
+      ]
+     ],
+     "outfit": true
+    },
+    {
+     "date": "2026-12-17",
+     "no": 10969,
+     "name": "[Agent] Premium Enhancement Pack",
+     "list": 15390,
+     "price": 5386,
+     "cur": "펄",
+     "disc": 65,
+     "end": "2026-12-31",
+     "limit": "가문당 4회",
+     "items": [
+      [
+       "궁극의 프리미엄 강화 상자",
+       3
+      ]
+     ],
+     "bonus": [
+      [
+       "각성한 가니쿠스의 인장",
+       2
+      ],
+      [
+       "Choose Your Combat Support Box",
+       2
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-17",
+     "no": 10969,
+     "name": "[Agent] Choose Your Journey Pack",
+     "list": 2539,
+     "price": 1777,
+     "cur": "펄",
+     "disc": 30,
+     "end": "2026-12-31",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "영롱한 여정의 선택 상자",
+       1
+      ],
+      [
+       "Choose Your Endless Journey Box",
+       1
+      ],
+      [
+       "따스한 여정의 선택 상자",
+       1
+      ]
+     ],
+     "bonus": [
+      [
+       "각성한 가니쿠스의 인장",
+       1
+      ],
+      [
+       "Choose Your Combat Support Box",
+       1
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-17",
+     "no": 10969,
+     "name": "[Agent] Blessing of Old Moon Pack (7 Days)",
+     "list": 1516,
+     "price": 758,
+     "cur": "펄",
+     "disc": 50,
+     "end": "2026-12-31",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Blessing of Old Moon Pack (7 Days)",
+       1
+      ]
+     ],
+     "bonus": [
+      [
+       "각성한 가니쿠스의 인장",
+       1
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-17",
+     "no": 10969,
+     "name": "[Agent] Blessing of Old Moon Pack (90 Days)",
+     "list": 19500,
+     "price": 9750,
+     "cur": "펄",
+     "disc": 50,
+     "end": "2026-12-31",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Blessing of Old Moon Pack (90 Days)",
+       1
+      ]
+     ],
+     "bonus": [
+      [
+       "각성한 가니쿠스의 인장",
+       2
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-17",
+     "no": 10969,
+     "name": "[Agent] Weight Limit Increase Pack",
+     "list": 3200,
+     "price": 2560,
+     "cur": "펄",
+     "disc": 20,
+     "end": "2026-12-31",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Sealed Weight Limit +350 LT",
+       1
+      ]
+     ],
+     "bonus": [
+      [
+       "각성한 가니쿠스의 인장",
+       1
+      ],
+      [
+       "Finto's Juice (L), 3 types",
+       10
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-17",
+     "no": 10969,
+     "name": "[Best Collection 2026] [10+10] Gilded Treasure Chest",
+     "list": null,
+     "price": 8000,
+     "cur": "펄",
+     "disc": null,
+     "end": "2026-12-31",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "황금빛 보화 상자",
+       10
+      ]
+     ],
+     "bonus": [
+      [
+       "황금빛 보화 상자",
+       10
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-17",
+     "no": 10969,
+     "name": "[Best Collection 2026] Thrilling Start Pack",
+     "list": 7400,
+     "price": 3700,
+     "cur": "펄",
+     "disc": 50,
+     "end": "2026-12-31",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "[이벤트] 프리미엄 의상 선택 상자",
+       1
+      ],
+      [
+       "황금빛 보화 상자",
+       5
+      ]
+     ],
+     "bonus": [
+      [
+       "Choose Your Combat Support Box",
+       2
+      ],
+      [
+       "Choose Your Combat/Life Scroll Box",
+       1
+      ],
+      [
+       "따스한 여정의 선택 상자",
+       1
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-17",
+     "no": 10969,
+     "name": "Choose Your Premium Outfit Box x10",
+     "list": 34000,
+     "price": 13600,
+     "cur": "펄",
+     "disc": 60,
+     "end": "2026-12-31",
+     "limit": "가문당 3회",
+     "items": [
+      [
+       "[이벤트] 프리미엄 의상 선택 상자",
+       10
+      ]
+     ],
+     "bonus": [
+      [
+       "[Event] Dim Origin of Dark Hunger",
+       15
+      ],
+      [
+       "Apparel 20% DC Coupon",
+       1
+      ]
+     ],
+     "outfit": true
+    },
+    {
+     "date": "2026-12-17",
+     "no": 10969,
+     "name": "Choose Your Premium Outfit Box x4",
+     "list": 13600,
+     "price": 6800,
+     "cur": "펄",
+     "disc": 50,
+     "end": "2026-12-31",
+     "limit": "가문당 3회",
+     "items": [
+      [
+       "[이벤트] 프리미엄 의상 선택 상자",
+       4
+      ]
+     ],
+     "bonus": [
+      [
+       "[Event] Dim Origin of Dark Hunger",
+       6
+      ]
+     ],
+     "outfit": true
+    },
+    {
+     "date": "2026-12-17",
+     "no": 10969,
+     "name": "[New/Returning] Premium Express Pack",
+     "list": 9102,
+     "price": 2730,
+     "cur": "펄",
+     "disc": 70,
+     "end": "2026-12-31",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "[이벤트] 프리미엄 의상 선택 상자",
+       1
+      ],
+      [
+       "영롱한 여정의 선택 상자",
+       2
+      ],
+      [
+       "Inventory +16 Expansion Coupon",
+       1
+      ],
+      [
+       "Outfit box of your choice",
+       1
+      ]
+     ],
+     "bonus": [
+      [
+       "Patrigio's Pocket Watch",
+       1
+      ],
+      [
+       "Secret Book of the Misty Breeze",
+       10
+      ],
+      [
+       "Beginner's Four-leaf Clover",
+       5
+      ],
+      [
+       "Choose Your Combat/Life Scroll Box",
+       1
+      ],
+      [
+       "할인 30% 쿠폰",
+       1
+      ],
+      [
+       "Premium Value Pack Plus (7 Days)",
+       1
+      ]
+     ],
+     "newbie": true
+    }
+   ]
+  },
+  "10915": {
+   "title": "Pearl Shop Update - December 10, 2026",
+   "date": "2026-12-10",
+   "items": [
+    {
+     "date": "2026-12-10",
+     "no": 10915,
+     "name": "[Calpheon Ball] [1+1] Pearl Box I",
+     "list": null,
+     "price": 10000,
+     "cur": "Acoin",
+     "disc": null,
+     "end": "2026-12-31",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "펄 상자 - 1000개",
+       1
+      ]
+     ],
+     "bonus": [
+      [
+       "펄 상자 - 1000개",
+       1
+      ],
+      [
+       "Loyalties",
+       400
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-10",
+     "no": 10915,
+     "name": "[Calpheon Ball] [1+1] Pearl Box II",
+     "list": null,
+     "price": 30000,
+     "cur": "Acoin",
+     "disc": null,
+     "end": "2026-12-31",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "펄 상자 - 3000+200개",
+       1
+      ]
+     ],
+     "bonus": [
+      [
+       "펄 상자 - 3000+200개",
+       1
+      ],
+      [
+       "Loyalties",
+       1400
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-10",
+     "no": 10915,
+     "name": "[Calpheon Ball] [1+1] Pearl Box III",
+     "list": null,
+     "price": 60000,
+     "cur": "Acoin",
+     "disc": null,
+     "end": "2026-12-31",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "펄 상자 - 6000+600개",
+       1
+      ]
+     ],
+     "bonus": [
+      [
+       "펄 상자 - 6000+600개",
+       1
+      ],
+      [
+       "Loyalties",
+       3000
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-10",
+     "no": 10915,
+     "name": "[Calpheon Ball] [1+1] Pearl Box IV",
+     "list": null,
+     "price": 100000,
+     "cur": "Acoin",
+     "disc": null,
+     "end": "2026-12-31",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "펄 상자 - 10000+1500개",
+       1
+      ]
+     ],
+     "bonus": [
+      [
+       "펄 상자 - 10000+1500개",
+       1
+      ],
+      [
+       "Loyalties",
+       5200
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-10",
+     "no": 10915,
+     "name": "[Calpheon Ball] [Bonus] Special Pearl Box",
+     "list": null,
+     "price": 200000,
+     "cur": "Acoin",
+     "disc": null,
+     "end": "2026-12-31",
+     "limit": "가문당 2회",
+     "items": [
+      [
+       "펄 상자 - 20000+3400개",
+       1
+      ]
+     ],
+     "bonus": [
+      [
+       "펄 상자 - 10000+1500개",
+       1
+      ],
+      [
+       "Loyalties",
+       10700
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-10",
+     "no": 10915,
+     "name": "Daily Special Pass",
+     "list": null,
+     "price": 3500,
+     "cur": "펄",
+     "disc": null,
+     "end": "2027-01-14",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "데일리 스페셜 패스",
+       1
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-12-10",
+     "no": 10915,
+     "name": "[5+5] Gilded Treasure Chest",
+     "list": null,
+     "price": 4000,
+     "cur": "펄",
+     "disc": null,
+     "end": "2026-12-24",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "황금빛 보화 상자",
+       5
+      ]
+     ],
+     "bonus": [
+      [
+       "황금빛 보화 상자",
+       5
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-10",
+     "no": 10915,
+     "name": "Gilded Treasure Chest",
+     "list": null,
+     "price": 800,
+     "cur": "펄",
+     "disc": null,
+     "end": "2026-12-24",
+     "limit": "가문당 9999회",
+     "items": [
+      [
+       "황금빛 보화 상자",
+       1
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-12-10",
+     "no": 10915,
+     "name": "Gilded Treasure Chest x10",
+     "list": 8000,
+     "price": 6800,
+     "cur": "펄",
+     "disc": 15,
+     "end": "2026-12-24",
+     "limit": "가문당 주간 10회",
+     "items": [
+      [
+       "황금빛 보화 상자",
+       10
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-12-10",
+     "no": 10915,
+     "name": "Gilded Treasure Chest x25",
+     "list": 20000,
+     "price": 16000,
+     "cur": "펄",
+     "disc": 20,
+     "end": "2026-12-24",
+     "limit": "가문당 주간 10회",
+     "items": [
+      [
+       "황금빛 보화 상자",
+       25
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-12-10",
+     "no": 10915,
+     "name": "Gilded Treasure Chest x50",
+     "list": 40000,
+     "price": 28000,
+     "cur": "펄",
+     "disc": 30,
+     "end": "2026-12-24",
+     "limit": "가문당 주간 10회",
+     "items": [
+      [
+       "황금빛 보화 상자",
+       50
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-12-10",
+     "no": 10915,
+     "name": "Gilded Treasure Chest x75",
+     "list": 60000,
+     "price": 36000,
+     "cur": "펄",
+     "disc": 40,
+     "end": "2026-12-24",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "황금빛 보화 상자",
+       75
+      ]
+     ],
+     "bonus": [
+      [
+       "찬란한 보화의 함",
+       1
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-10",
+     "no": 10915,
+     "name": "[Best Collection 2026] Festivities Begin Pack",
+     "list": 12806,
+     "price": 2561,
+     "cur": "펄",
+     "disc": 80,
+     "end": "2026-12-31",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "[이벤트] 프리미엄 의상 선택 상자",
+       1
+      ],
+      [
+       "궁극의 프리미엄 강화 상자",
+       1
+      ],
+      [
+       "영롱한 여정의 선택 상자",
+       1
+      ],
+      [
+       "Blessing of Old Moon Pack (15 Days)",
+       1
+      ]
+     ],
+     "bonus": [
+      [
+       "Advice of Valks (+250) Box",
+       1
+      ],
+      [
+       "Choose Your Combat Support Box",
+       1
+      ],
+      [
+       "Choose Your Combat/Life Scroll Box",
+       1
+      ],
+      [
+       "할인 30% 쿠폰",
+       1
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-10",
+     "no": 10915,
+     "name": "[Best Collection 2026] Premium Enhancement Pack",
+     "list": 15330,
+     "price": 3832,
+     "cur": "펄",
+     "disc": 75,
+     "end": "2026-12-31",
+     "limit": "가문당 2회",
+     "items": [
+      [
+       "초월의 프리미엄 강화 상자",
+       1
+      ],
+      [
+       "궁극의 프리미엄 강화 상자",
+       1
+      ]
+     ],
+     "bonus": [
+      [
+       "Choose Your Combat Support Box",
+       3
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-10",
+     "no": 10915,
+     "name": "[Best Collection 2026] Penta-Premium Outfit Pack",
+     "list": 17000,
+     "price": 3400,
+     "cur": "펄",
+     "disc": 80,
+     "end": "2026-12-31",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "[이벤트] 프리미엄 의상 선택 상자",
+       5
+      ]
+     ],
+     "bonus": [],
+     "outfit": true
+    }
+   ]
+  },
+  "10877": {
+   "title": "Pearl Shop Update - December 3, 2026",
+   "date": "2026-12-03",
+   "items": [
+    {
+     "date": "2026-12-03",
+     "no": 10877,
+     "name": "[Dreamy Starlight Fishing Rod] Special Pearl Box",
+     "list": null,
+     "price": 10000,
+     "cur": "Acoin",
+     "disc": null,
+     "end": "2026-12-31",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "펄 상자 - 1000개",
+       1
+      ]
+     ],
+     "bonus": [
+      [
+       "Dreamy Starlight Fishing Rod (30 Days)",
+       1
+      ],
+      [
+       "Loyalties",
+       400
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-03",
+     "no": 10877,
+     "name": "[Best Collection 2026] [Calpheon Ball] Prestige Outfit Pack",
+     "list": 85000,
+     "price": 29750,
+     "cur": "펄",
+     "disc": 65,
+     "end": "2026-12-31",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "[이벤트] 프리미엄 의상 선택 상자",
+       25
+      ]
+     ],
+     "bonus": [
+      [
+       "[Event] Dim Origin of Dark Hunger",
+       50
+      ],
+      [
+       "Advice of Valks (+180) Box",
+       1
+      ],
+      [
+       "Advice of Valks (+200) Box",
+       1
+      ]
+     ],
+     "outfit": true
+    },
+    {
+     "date": "2026-12-03",
+     "no": 10877,
+     "name": "[Best Collection 2026] Glorious Premium Pack",
+     "list": 20440,
+     "price": 3066,
+     "cur": "펄",
+     "disc": 85,
+     "end": "2026-12-31",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "초월의 프리미엄 강화 상자",
+       1
+      ],
+      [
+       "궁극의 프리미엄 강화 상자",
+       1
+      ],
+      [
+       "달콤한 프리미엄 강화 상자",
+       1
+      ],
+      [
+       "슈다드 글로리에 무기, 의상 프리미엄 상자",
+       1
+      ]
+     ],
+     "bonus": [
+      [
+       "Advice of Valks (+250) Box",
+       1
+      ],
+      [
+       "Choose Your Combat Support Box",
+       3
+      ],
+      [
+       "Choose Your Combat/Life Scroll Box",
+       1
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "names": {
+  "[이벤트] 프리미엄 의상 선택 상자": "[Event] Choose Your Premium Outfit Box",
+  "궁극의 프리미엄 강화 상자": "Ultimate Premium Enhancement Box",
+  "초월의 프리미엄 강화 상자": "Transcended Premium Enhancement Box",
+  "달콤한 프리미엄 강화 상자": "Sweet Premium Enhancement Box",
+  "황금빛 보화 상자": "Gilded Treasure Chest",
+  "영롱한 여정의 선택 상자": "Choose Your Resplendent Journey Box",
+  "따스한 여정의 선택 상자": "Choose Your Warm Journey Box",
+  "각성한 가니쿠스의 인장": "Awakened Gannicus's Mark",
+  "할인 30% 쿠폰": "30% Discount Coupon",
+  "슈다드 글로리에 무기, 의상 프리미엄 상자": "Glorious Shudad Premium Outfit Box",
+  "찬란한 보화의 함": "Radiant Treasure Chest",
+  "베네실/카르키 : 신의 꾸러미": "Venecil/Karki: Steadyhand Bundle",
+  "데일리 스페셜 패스": "Daily Special Pass"
+ },
+ "regular": [
+  [
+   10000,
+   1000
+  ],
+  [
+   30000,
+   3200
+  ],
+  [
+   60000,
+   6600
+  ],
+  [
+   100000,
+   11500
+  ],
+  [
+   200000,
+   23400
+  ]
+ ],
+ "updated": "2026-12-24 14:20"
+}

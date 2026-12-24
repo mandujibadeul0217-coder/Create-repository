@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Cron Stone Max Efficiency Calculator (NA/EU)</title>
+<style>
+:root{--bg:#f2f0eb;--panel:#fff;--line:#e4e0d7;--line2:#cfc9bc;--ink:#1c1b19;--sub:#4f4c46;--mut:#767268;--gold:#b08a3e;--goldink:#7d5f22;--goldbg:#f6efdc}
+*{box-sizing:border-box;border-radius:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+a{color:#1f5fa8}
+header{background:var(--panel);border-bottom:3px double var(--gold)}
+.wrap{max-width:1240px;margin:0 auto;padding-left:24px;padding-right:24px}
+header .wrap{display:flex;align-items:flex-end;gap:20px;padding-top:14px}
+header img{display:block;width:auto;height:118px;flex:none}
+header .tit{flex:1;min-width:0;align-self:center;padding:8px 0}
+h1{font-size:26px;line-height:1.3;margin:0;font-weight:700;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--goldink)}
+header .when{color:var(--mut);font-size:14px}
+header nav{align-self:center;display:flex;gap:8px;font-size:14px}
+header nav a{display:flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);font-weight:600;text-decoration:none;white-space:nowrap}
+header nav a:hover{background:var(--goldbg);border-color:var(--gold)}
+header nav svg{width:20px;height:14px;flex:none}
+#live{background:#c4161c;color:#fff;font-size:12px;font-weight:700;line-height:1;padding:4px 6px;letter-spacing:.04em}
+#live[hidden]{display:none}
+#yt.on{border-color:#c4161c;outline:1px solid #c4161c}
+main.wrap{padding-top:26px;padding-bottom:60px}
+.top{display:grid;grid-template-columns:340px minmax(0,1fr);grid-template-rows:auto 1fr;gap:26px;align-items:start}
+#result{grid-column:2;grid-row:1/3}
+#cmp[hidden]{display:none}
+.panel{background:var(--panel);border:1px solid var(--line2);outline:1px solid var(--line);outline-offset:3px;padding:20px 22px;min-width:0}
+h2{font-size:17px;margin:0 0 12px;font-weight:700}
+label.money{display:flex;align-items:baseline;border-bottom:2px solid var(--ink);gap:8px}
+label.money input{flex:1;min-width:0;border:0;background:none;font-family:inherit;font-size:32px;font-weight:700;line-height:1.3;text-align:right;color:var(--ink);padding:4px 0}
+label.money input:focus{outline:none}
+label.money:focus-within{border-bottom-color:var(--gold)}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 18px}
+button{font:inherit;cursor:pointer;background:var(--panel);border:1px solid var(--line2);color:var(--ink);padding:7px 4px;min-height:38px}
+button:hover{border-color:var(--ink)}
+button[aria-pressed=true],button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.opt{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:10px;font-size:14px}
+.opt .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.opt input[type=number],.opt select,td input{font:inherit;border:1px solid var(--line2);background:#fff;padding:5px 8px;width:104px;text-align:right;color:var(--ink)}
+.opt input[type=checkbox]{width:18px;height:18px;accent-color:var(--ink)}
+.opt label.row{cursor:pointer}
+.sum{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;border-bottom:1px solid var(--line2);padding-bottom:16px;margin-bottom:18px;gap:18px;align-items:end}
+.sum b{display:block;white-space:nowrap;font-size:24px;line-height:1.25;font-weight:700}
+.sum div:first-child b{font-size:42px;color:var(--goldink)}
+.sum span{font-size:14px;color:var(--sub)}
+.step{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.sum+.step,.more+.step{border-top:0;padding-top:0}
+.step h3{margin:2px 0 0;font-size:15px}
+.step h3 small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+ul.buy{list-style:none;margin:0;padding:0}
+ul.buy li{display:grid;grid-template-columns:minmax(0,1fr) 96px 112px;gap:12px;padding:5px 0;align-items:baseline}
+ul.buy li+li{border-top:1px dotted var(--line2)}
+.num{text-align:right;white-space:nowrap}
+.cnt{font-weight:700;margin-left:6px;white-space:nowrap}
+.tag{display:inline-block;background:var(--goldbg);color:var(--goldink);font-size:13px;padding:0 7px;margin-left:6px;white-space:nowrap}
+.more{background:var(--goldbg);border:1px solid var(--gold);padding:12px 14px;margin-bottom:18px}
+.more p{margin:0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.more p+p{border-top:1px dotted var(--gold);margin-top:10px;padding-top:10px}
+.more small{display:block;color:var(--sub);font-size:13px}
+.more button{flex:none;padding:6px 12px}
+ul.buy label{cursor:pointer}
+ul.buy input[type=checkbox]{width:18px;height:18px;margin:0 8px 0 0;vertical-align:-3px;accent-color:var(--ink)}
+ul.buy .nock{display:inline-block;width:26px}
+ul.buy input[type=number]{font:inherit;width:52px;padding:1px 6px;margin-left:8px;border:1px solid var(--line2);text-align:right;color:var(--ink)}
+ul.buy li.had{color:var(--mut)}
+ul.buy li.had s{text-decoration-color:var(--line2)}
+ul.buy li.total{border-top:1px solid var(--ink);font-weight:700}
+.dim{color:var(--mut);font-size:13px}
+.note{color:var(--sub);font-size:14px;margin:14px 0 0}
+section{margin-top:34px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--sub);border-bottom:2px solid var(--ink);padding:8px 10px;white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th.num,td.num{text-align:right}
+tr.on td{background:var(--goldbg)}
+td.name{min-width:240px}
+td .items{color:var(--mut);font-size:13px}
+#quick tbody tr,#less tbody tr{cursor:pointer}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{padding:7px 16px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:11px 4px;font-weight:600}
+summary span{font-weight:400;color:var(--mut);margin-left:10px;font-size:14px}
+.basis{margin:0;padding-left:20px;font-size:14px;color:var(--sub)}
+.basis li{margin:4px 0}
+td input{width:62px;padding:3px 6px}
+.err{padding:30px;text-align:center}
+@media (max-width:1000px){
+
+.wrap{padding-left:12px;padding-right:12px}main.wrap{padding-top:16px;padding-bottom:24px}
+header .wrap{gap:14px}header img{height:104px}h1{font-size:21px}h1 span{display:block}
+header nav{flex-direction:column;gap:6px}header nav a{min-height:36px;padding:0 12px;justify-content:center}
+.top{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:18px}#result{grid-column:auto;grid-row:auto}
+.panel{padding:16px 18px}section{margin-top:18px}
+#form{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:28px}
+#form>*{grid-column:1}#form .quick{margin-bottom:0}#form .note{margin-top:12px;font-size:13px}
+#form .opt{grid-column:2;grid-row:1/5;align-content:start;border-top:0;border-left:1px solid var(--line);padding:2px 0 0 26px}
+.sum{grid-template-columns:1.5fr 1fr 1fr 1fr;gap:12px;padding-bottom:12px;margin-bottom:14px}.sum b{font-size:20px}.sum div:first-child b{font-size:34px}
+.step{grid-template-columns:104px minmax(0,1fr);gap:10px}
+ul.buy li{grid-template-columns:minmax(0,1fr) 80px 106px;gap:6px}
+th,td{padding-left:7px;padding-right:7px}td.name{min-width:200px}
+#eff .opt2{display:none}
+}
+@media (max-width:560px){
+.panel{padding:16px 14px}
+header .wrap{flex-wrap:wrap;gap:0 12px;padding-top:12px}header img{height:78px;order:1}header .tit{order:2;padding:0}h1{font-size:19px}
+header nav{order:0;width:100%;flex-direction:row;margin-bottom:10px}header nav a{flex:1;padding:0 6px}
+#form{display:block}#form .quick{margin-bottom:18px}#form .opt{border-left:0;border-top:1px solid var(--line);padding:14px 0 0}
+.sum{grid-template-columns:1fr 1fr}.sum b{font-size:24px}.sum div:first-child{grid-column:1/-1}.sum div:first-child b{font-size:42px}
+.step{grid-template-columns:minmax(0,1fr);gap:6px}.step h3 small{display:inline;margin-left:8px}
+ul.buy li{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}ul.buy li>.gain{grid-column:1/-1;text-align:left}
+ul.buy li:not(.total):has(input,.nock)>.gain{padding-left:26px}
+.more p{flex-direction:column;align-items:stretch}
+}
+td:nth-child(7){white-space:nowrap}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<img src="../mandu.webp" width="433" height="360" alt="A dumpling, a cat and a Black Spirit in graduation caps">
+<div class="tit"><h1>Cron Stone Max Efficiency Calculator <em>NA/EU</em></h1><span class="when" id="when"></span></div>
+<nav><a href="https://mandujibadeul0217-coder.github.io/Create-repository/kron/">KR Server</a><a id="yt" href="https://www.youtube.com/@BDODictionary" target="_blank" rel="noopener"><svg viewBox="0 0 20 14" aria-hidden="true"><path fill="#c4161c" d="M0 0h20v14H0z"/><path fill="#fff" d="M8 3.5v7L14 7z"/></svg><span>Mandujibadeul YouTube</span><span id="live" hidden>LIVE</span></a></nav>
+</div></header>
+<main class="wrap" id="app">
+<div class="top">
+<form class="panel" id="form" autocomplete="off">
+<h2>How much do you want to spend?</h2>
+<label class="money"><span>$</span><input id="won" inputmode="numeric" aria-label="Amount to spend (USD)"></label>
+<div class="quick" id="q"></div>
+<div class="opt">
+<label class="row"><span>Pearls you have</span><input type="number" id="own" min="0" max="50000" step="1" placeholder="0"></label>
+<label class="row"><span>50% outfit coupons</span><select id="c50"><option>0</option><option>1</option></select></label>
+<label class="row"><span>40% coupons</span><select id="c40"><option>0</option><option>1</option></select></label>
+<label class="row"><span>30% coupons</span><select id="c30"><option>0</option><option>1</option><option>2</option></select></label>
+<label class="row"><span>20% coupons</span><select id="c20"><option>0</option><option>1</option><option>2</option></select></label>
+<label class="row"><span>10% coupons</span><select id="c10"><option>0</option><option>1</option><option>2</option></select></label>
+<label class="row"><span>I can log in every day</span><input type="checkbox" id="daily" checked></label>
+<label class="row"><span>New / returning adventurer</span><input type="checkbox" id="newbie"></label>
+</div>
+<p class="note">Already bought something? Check it in the list and it will be left out and recalculated. For products not in the list, enter how many you bought in the table below.</p>
+</form>
+<div class="panel" id="result" aria-live="polite"></div>
+<div class="panel" id="cmp"><h2>If you spend less</h2><table id="less"></table></div>
+</div>
+<section class="panel"><h2>Max Cron Stones by budget</h2><div class="scroll"><table id="quick"></table></div></section>
+<section class="panel">
+<h2>Efficiency of products on sale now</h2>
+<div id="now"><div class="scroll"><table id="eff"></table></div></div>
+</section>
+<section class="panel"><h2>How it is calculated</h2><ul class="basis" id="basis"></ul></section>
+</main>
+<script src="../solve.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)},KEY="kron_calc_na",MAX=2000000,AMOUNTS=[10000,30000,60000,100000,200000,300000,500000,1000000];
+var fmt=function(n){return Math.round(n).toLocaleString("en-US")};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return"&#"+c.charCodeAt(0)+";"})};
+var en=function(s){var m=/^펄 상자(?: - ([\d+]+)개| ([\d,]+)원)$/.exec(s);return m?"Pearl Box "+(m[1]?m[1].split("+").map(fmt).join("+"):usd(+m[2].replace(/,/g,""))):SHOP.names[s]||s};
+var usd=function(w){return"$"+fmt(w/1000)};
+var short=function(s){return en(s).replace("[Best Collection 2026]","").replace(/^\s+/,"")};
+var man=function(w){return usd(w)};
+var silver=function(c){var e=c*VAL.silver/1e9;return(e>=100?fmt(e):e.toFixed(1))+"B"};
+var md=function(d){return d?(+d.slice(5,7))+"/"+(+d.slice(8,10)):"-"};
+var today=new Date(Date.now()).toISOString().slice(0,10);
+var SHOP,VAL,st={won:100000,own:0,c50:0,c40:0,c30:0,c20:0,c10:0,daily:true,newbie:false,bought:{}};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+var list,sol;
+function rebuild(){
+ list=Kron.offers(SHOP,VAL,today,{daily:st.daily,newbie:st.newbie,bought:st.bought});
+ sol=Kron.solver(list,{regular:SHOP.regular,pearls:st.own,coupons:{40:st.c40,30:st.c30,20:st.c20,10:st.c10,outfit:st.c50}});
+}
+function key(o){return o.name+"|"+o.date}
+
+function row(i,extra,cost,gain){
+ var o=i.o,name=esc(short(o.name))+(i.n>1?'<span class="cnt">× '+fmt(i.n)+'</span>':'');
+ return'<li><span>'+(o.regular||o.limit>99?'<span class="nock"></span>'+name:'<label><input type="checkbox" data-buy="'+esc(key(o))+'" data-n="'+i.n+'" aria-label="'+esc(o.name)+' already bought">'+name+'</label>')+extra+'</span><span class="num">'+cost+'</span><span class="num gain dim">'+gain+'</span></li>';
+}
+function boxRow(i){return row(i,couponText(i.o)+(i.o.cron?'<span class="tag">'+fmt(i.o.cron)+' Cron</span>':''),man(i.o.price*i.n),"+"+fmt(i.o.pearls*i.n)+" Pearls")}
+function itemRow(i,up){return row(i,(up&&i.o===sol.base?'<span class="tag">'+usd(up.won-st.won)+' more gets a better deal</span>':"")+(i.rate?'<span class="tag">'+'Use '+i.rate+'% '+(i.outfit?'outfit ':'')+'coupon</span>':"")+couponText(i.o),fmt(i.cost)+" Pearls",fmt(i.o.cron*i.n)+" Cron")}
+function hadRows(pearl){
+ return list.filter(function(o){return(o.cur==="펄")===pearl&&o.left<o.limit}).map(function(o){
+  var n=o.limit-o.left,k=esc(key(o)),rate=Object.keys(o.coupon||{})[0];
+  return'<li class="had"><span><label><input type="checkbox" checked data-buy="'+k+'" aria-label="'+esc(o.name)+' already bought"><s>'+esc(short(o.name))+'</s></label>'
+   +(o.limit>1?'<input type="number" min="0" max="'+o.limit+'" value="'+n+'" data-k="'+k+'" aria-label="'+esc(o.name)+' times bought"> / '+o.limit:'')
+   +(rate?'<small class="dim"> If the '+rate+'% coupon is unused, add it to your coupons</small>':'')+'</span><span class="num">Bought</span><span class="num gain dim">'+(o.left?fmt(o.left)+' more available':'Left out')+'</span></li>'}).join("");
+}
+function step(t,s,rows){return rows?'<div class="step"><h3>'+t+'<small>'+s+'</small></h3><ul class="buy">'+rows+'</ul></div>':""}
+function couponText(o){return Object.keys(o.coupon||{}).map(function(r){return'<span class="tag">'+r+'% coupon</span>'}).join("")}
+function names(add){return add.map(function(i){return short(i.o.name)}).join(", ")}
+function advice(r,near,up){
+ var m=sol.more(st.won,MAX),h="",tag=function(w){return near&&near.won===w?'<span class="tag">Best amount nearby</span>':''};
+ if(up)h+='<p><span><b>'+'Add '+usd(up.won-st.won)+' to also get '+esc(names(up.add))+tag(up.won)+'</b><small>+'+fmt(up.plan.total-r.total)+' Cron Stones, per $10: '+fmt(r.rate*1e4)+' → '+fmt(up.plan.rate*1e4)+'</small></span><button type="button" data-more="'+up.won+'">See '+usd(up.won)+'</button></p>';
+ if(m&&!(up&&up.won===m.won)){var g=m.plan.total-r.total;
+  h+='<p><span><b>'+'Add just '+usd(m.won-st.won)+' to also get '+esc(names(m.add))+tag(m.won)+'</b><small>Total Pearls '+fmt(r.pearls)+' → '+fmt(m.plan.pearls)+', '+(g>=.5?'+'+fmt(g)+' Cron Stones':'same Cron Stones, extra Pearls carry over')+'</small></span><button type="button" data-more="'+m.won+'">See '+usd(m.won)+'</button></p>'}
+ if(near&&near.won!==st.won&&(!m||m.won!==near.won)&&(!up||up.won!==near.won)&&(near.won===r.spent||near.plan.rate>r.rate*1.002)){
+  h+='<p><span><b>Best amount nearby: '+usd(near.won)+'</b><small>'+(near.won===r.spent?'Same Cron Stones, save '+usd(st.won-near.won)+'. Per $10: ':'Per $10: '+fmt(r.rate*1e4)+' → ')+fmt(near.plan.rate*1e4)+', total '+fmt(near.plan.total)+' Cron Stones. Best value between '+usd(near.lo)+' and '+usd(near.hi)+'</small></span><button type="button" data-more="'+near.won+'">See '+usd(near.won)+'</button></p>'}
+ return h?'<div class="more">'+h+'</div>':"";
+}
+function compare(near){
+ var ws=[1,.75,.5,.25].map(function(f){return f===1?st.won:Math.floor(st.won*f/1e4)*1e4}).filter(function(w){return w>=1e4});
+ if(near)ws.push(near.won);
+ ws=ws.filter(function(w,i){return ws.indexOf(w)===i}).sort(function(a,b){return b-a});
+ $("cmp").hidden=ws.length<2;
+ $("less").innerHTML='<thead><tr><th>Budget</th><th class="num">Cron Stones</th><th class="num">Per $10</th></tr></thead><tbody>'+ws.map(function(w){var x=sol.solve(w);
+  return'<tr data-w="'+w+'"'+(w===st.won?' class="on"':"")+'><td>'+man(w)+(near&&w===near.won?'<span class="tag">Best</span>':"")+'</td><td class="num">'+fmt(x.total)+'</td><td class="num"><b>'+fmt(x.rate*1e4)+'</b></td></tr>'}).join("")+"</tbody>";
+}
+function totalRow(cost,gain){return'<li class="total"><span>Total</span><span class="num">'+cost+'</span><span class="num gain">'+gain+'</span></li>'}
+function result(){
+ if(st.won<1000)$("cmp").hidden=true;
+ if(st.won<1000&&!st.own){$("result").innerHTML='<p class="note">Enter $1 or more to see what to buy.</p>';return}
+ var near=st.won>=1000?sol.near(st.won,MAX):null,r=sol.solve(st.won),up=st.won>=1000?sol.insteadOfSingles(st.won,MAX):null;
+ if(st.won>=1000)compare(near);
+ var h='<div class="sum"><div><span>Expected Cron Stones</span><b>'+fmt(r.total)+'</b></div><div><span>In silver</span><b>'+silver(r.total)+'</b></div><div><span>Per $10</span><b>'+(r.spent?fmt(r.rate*1e4):'-')+'</b></div><div><span>Total Pearls'+(st.own?' (incl. yours)':'')+'</span><b>'+fmt(r.pearls)+'</b></div></div>'+(st.won>=1000?advice(r,near,up):'');
+ var cost=function(a){return a.reduce(function(t,i){return t+i.cost},0)};
+ var boxes=function(need){return r.cash.filter(function(i){return!!i.o.need===need}).map(boxRow).join("")};
+ var buy=function(a){return a.map(function(i){return itemRow(i,up)}).join("")};
+ var s1=boxes(false),had=hadRows(false),hadItems=hadRows(true),s2=buy(r.first),s3=boxes(true),s4=buy(r.items),sum=function(a,need,f){return a.reduce(function(t,i){return t+(!!i.o.need===need?i.o[f]*i.n:0)},0)},k=0,no=function(t){k++;return k+". "+t};
+ h+=(s1||had?step(no("Get Pearls"),"Check if bought",(s1?s1+totalRow(man(sum(r.cash,false,"price")),"+"+fmt(sum(r.cash,false,"pearls"))+" Pearls"):"")+had):"")
+  +(s2?step(no("Buy first"),"Gives a coupon",s2):"")
+  +(s3?step(no("Get more Pearls"),"Unlocked by Step1",s3):"")
+  +(s4||hadItems?step(no("Buy Cron Stones"),"Check if bought",(s4?s4+totalRow(fmt(cost(r.items))+" Pearls",fmt(r.items.reduce(function(t,i){return t+i.o.cron*i.n},0))+" Cron"):"")+hadItems):"");
+ if(!k||(!s1&&!s2&&!s3&&!s4))h+='<p class="note">No product with Cron Stones fits this budget.</p>';
+ var left=[];if(r.rest)left.push(fmt(r.rest)+" Pearls left");if(r.cashRest)left.push(usd(r.cashRest)+" left");
+ h+='<p class="note">'+"Pearls used "+fmt(cost(r.first)+cost(r.items))+" / "+fmt(r.pearls)+". "+(left.length?left.join(", ")+". ":"")+"Random boxes use averages, so your results may differ.</p>";
+ $("result").innerHTML=h;
+}
+function quick(){
+ $("quick").innerHTML='<thead><tr><th>Budget</th><th class="num">Max Cron Stones</th><th class="num">In silver</th><th class="num">Per $10</th></tr></thead><tbody>'+AMOUNTS.map(function(w){
+  var r=sol.solve(w);return'<tr data-w="'+w+'"'+(w===st.won?' class="on"':"")+'><td>'+man(w)+'</td><td class="num"><b>'+fmt(r.total)+'</b></td><td class="num">'+silver(r.total)+'</td><td class="num">'+fmt(r.rate*1e4)+'</td></tr>'}).join("")+"</tbody>";
+}
+function contents(p){
+ var j=function(a){return a.map(function(x){return esc(en(x[0]))+(x[1]>1?" x"+fmt(x[1]):"")}).join(", ")},s=j(p.items||[]);
+ if(p.options)s+=(s?" / ":"")+"choose "+p.pick+": "+j(p.options);
+ if(p.bonus&&p.bonus.length)s+=" / Bonus: "+j(p.bonus);
+ return s;
+}
+function eff(){
+ var full=Kron.offers(SHOP,VAL,today,{daily:st.daily,newbie:st.newbie});
+ var a=full.filter(function(o){return o.cur==="펄"&&o.cron>0}).sort(function(x,y){return y.cron/y.price-x.cron/x.price});
+ var c=full.filter(function(o){return o.cur!=="펄"&&o.pearls>0}).sort(function(x,y){return y.pearls/y.price-x.pearls/x.price});
+ var cell=function(o){var k=key(o);return o.limit>99?'<td class="num dim">No limit</td>':'<td class="num"><input type="number" min="0" max="'+o.limit+'" data-k="'+esc(k)+'" value="'+(st.bought[k]||0)+'" aria-label="'+esc(o.name)+' times bought"> / '+o.limit+'</td>'};
+ $("eff").innerHTML='<thead><tr><th>Product</th><th class="num opt2">List price</th><th class="num">Off</th><th class="num">Price</th><th class="num">Cron Stones</th><th class="num">Per 1,000 Pearls</th><th>Until</th><th class="num">Bought</th></tr></thead><tbody>'
+ +a.map(function(o){return'<tr><td class="name">'+esc(short(o.name))+couponText(o)+'<div class="items">'+contents(o)+'</div></td><td class="num opt2">'+(o.list?fmt(o.list):"-")+'</td><td class="num">'+(o.disc?o.disc+"%":"-")+'</td><td class="num">'+fmt(o.price)+'</td><td class="num">'+fmt(o.cron)+'</td><td class="num"><b>'+fmt(o.cron/o.price*1000)+'</b></td><td>'+md(o.end)+'</td>'+cell(o)+'</tr>'}).join("")
+ +'<tr><th>Pearl Boxes</th><th class="num opt2"></th><th class="num"></th><th class="num">Price</th><th class="num">Cron Stones</th><th class="num">Pearls per $10</th><th>Until</th><th class="num">Bought</th></tr>'
+ +c.map(function(o){return'<tr><td class="name">'+esc(o.name)+couponText(o)+'<div class="items">'+contents(o)+'</div></td><td class="num opt2">-</td><td class="num">-</td><td class="num">'+man(o.price)+'</td><td class="num">'+(o.cron?fmt(o.cron):"-")+'</td><td class="num"><b>'+fmt(o.pearls/o.price*1e4)+'</b></td><td>'+md(o.end)+'</td>'+cell(o)+'</tr>'}).join("")+"</tbody>";
+}
+function basis(){$("basis").innerHTML=["Items other than Cron Stones count as 0", "1 Cron Stone = 3 million silver", "Random boxes use the average from the official probability tables (Transcended 4,470, Ultimate 2,055, Gilded Treasure Chest 851)", "Choose Your Premium Outfit Box = 993 Cron Stones (extraction)", "Awakened Gannicus's Mark = 100 Cron Stones", "Daily Special Pass = 3,693 Cron Stones, assuming the same rewards as the Korean server", "Pearl Box prices: $10 = 1,000, $30 = 3,200, $60 = 6,600, $100 = 11,500, $200 = 23,400 Pearls, with no purchase limit", "Discount coupons apply to the sale price, one per purchase. The 50% outfit coupon works on outfit products only", "Weekly-limited products count this week's limit only", "Some boxes are not sold in Belgium and the Netherlands"].map(function(x){return"<li>"+esc(x)+"</li>"}).join("")}
+function setBought(k,n){
+ var o=list.filter(function(x){return key(x)===k})[0];
+ n=Math.min(o?o.limit:99,Math.max(0,Math.floor(n)||0));
+ if(n)st.bought[k]=n;else delete st.bought[k];
+ draw(true);return n;
+}
+function marks(){Array.prototype.forEach.call(document.querySelectorAll("#q button"),function(b){b.setAttribute("aria-pressed",String(+b.dataset.w===st.won))})}
+function draw(all){if(all){rebuild();quick();}else Array.prototype.forEach.call(document.querySelectorAll("#quick tbody tr"),function(t){t.className=+t.dataset.w===st.won?"on":""});result();marks();save()}
+function setWon(w,typed){st.won=Math.min(MAX,Math.max(0,w||0));if(!typed||st.won!==w)$("won").value=st.won?fmt(st.won/1000):"";draw(false)}
+function start(shop,val){
+ SHOP=shop;VAL=val;
+ var last=Object.keys(shop.notices).sort(function(a,b){return b-a})[0];
+ $("when").textContent=shop.notices[last].date.replace(/-/g,".")+" Pearl Shop (NA/EU)";
+ $("q").innerHTML=AMOUNTS.map(function(w){return'<button type="button" data-w="'+w+'">'+usd(w)+'</button>'}).join("");
+ $("q").addEventListener("click",function(e){if(e.target.dataset.w)setWon(+e.target.dataset.w)});
+ $("won").addEventListener("input",function(){var w=+this.value.replace(/\D/g,"");this.value=w?fmt(w):"";setWon(w*1000,true)});
+ $("form").addEventListener("submit",function(e){e.preventDefault()});
+ $("own").value=st.own||"";["c50","c40","c30","c20","c10"].forEach(function(k){$(k).value=st[k]});$("daily").checked=st.daily;$("newbie").checked=st.newbie;
+ $("own").addEventListener("input",function(){st.own=Math.min(50000,Math.max(0,Math.floor(+this.value)||0));draw(true)});
+ ["c50","c40","c30","c20","c10"].forEach(function(k){$(k).addEventListener("change",function(){st[k]=+this.value;draw(true)})});
+ ["daily","newbie"].forEach(function(k){$(k).addEventListener("change",function(){st[k]=this.checked;eff();draw(true)})});
+ $("result").addEventListener("click",function(e){var w=e.target.dataset.more;if(w)setWon(+w)});
+ ["quick","less"].forEach(function(id){$(id).addEventListener("click",function(e){var t=e.target.closest("tr[data-w]");if(t){setWon(+t.dataset.w);$("result").scrollIntoView({block:"nearest"})}})});
+ $("result").addEventListener("change",function(e){var t=e.target,k=t.dataset.buy,n;
+  if(k)n=t.checked?(st.bought[k]||0)+ +t.dataset.n:0;else if(t.dataset.k){k=t.dataset.k;n=+t.value}else return;
+  setBought(k,n);eff();
+  var f=Array.prototype.filter.call($("result").querySelectorAll("input"),function(x){return(t.dataset.buy?x.dataset.buy:x.dataset.k)===k})[0];if(f)f.focus({preventScroll:true})});
+ $("eff").addEventListener("change",function(e){var k=e.target.dataset.k;if(k)e.target.value=setBought(k,+e.target.value)});
+ $("won").value=fmt(st.won/1000);eff();basis();draw(true);
+}
+var get=function(u){return fetch(u,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(u);return r.json()})};
+
+function live(){
+ get("../../live.json?t="+Math.floor(Date.now()/3e5)).then(function(d){
+  var on=d.live===true;$("live").hidden=!on;$("yt").className=on?"on":"";
+  $("yt").href=on&&/^https:\/\/www\.youtube\.com\//.test(d.url)?d.url:"https://www.youtube.com/@BDODictionary"}).catch(function(){});
+}
+live();setInterval(live,3e5);
+if(window.KRON_DATA)start(window.KRON_DATA.shop,window.KRON_DATA.values);
+else Promise.all([get("../data/shop_na.json"),get("../data/values.json")]).then(function(a){start(a[0],a[1])}).catch(function(){$("app").innerHTML='<p class="err">Could not load the Pearl Shop data. Please refresh.</p>'});
+})();
+</script>
+</body>
+</html>
