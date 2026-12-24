@@ -59,7 +59,7 @@
         out.push({
           name: p.name, price: p.price, list: p.list, disc: p.disc, cur: p.cur, end: p.end, no: p.no, date: p.date,
           limit: limit, limitText: p.limit, left: Math.max(0, limit - ((opt.bought || {})[p.name + "|" + p.date] || 0)),
-          cron: cron, pearls: pearlsOf(all), coupon: coupon, need: p.need || null, noCoupon: !!p.noCoupon, outfit: isOutfit(p),
+          cron: cron, pearls: pearlsOf(all), coupon: coupon, need: p.need || null, noCoupon: !!p.noCoupon, outfit: p.outfit || isOutfit(p),
           items: p.items, bonus: p.bonus, options: p.options, pick: p.pick
         });
       });
@@ -71,7 +71,7 @@
 
   function solver(list, opt) {
     opt = opt || {};
-    var owned = opt.coupons || {}, own = opt.pearls || 0;
+    var owned = opt.coupons || {}, own = opt.pearls || 0, regular = opt.regular || REGULAR;
     var cash = list.filter(function (o) { return o.cur === "Acoin" && o.left > 0; });
     var pearl = list.filter(function (o) { return o.cur === "펄" && o.left > 0 && o.cron > 0; });
     var special = cash.filter(function (o) { return o.cron > 0 || o.need || Object.keys(o.coupon).length; });
@@ -188,7 +188,7 @@
 
     // 현금 → 펄 (쿠폰·크론석이 붙지 않은 펄 상자)
     // 한정 상자를 먼저 두어, 펄이 같으면 증정품이 붙은 한정 상자를 고른다
-    var boxes = plain.concat(REGULAR.map(function (r) { return { name: "펄 상자 " + r[0].toLocaleString("ko-KR") + "원", price: r[0], pearls: r[1], left: Infinity, regular: true, limitText: "" }; }));
+    var boxes = plain.concat(regular.map(function (r) { return { name: "펄 상자 " + r[0].toLocaleString("ko-KR") + "원", price: r[0], pearls: r[1], left: Infinity, regular: true, limitText: "" }; }));
     var g = null, gp = null, gcap = -1;
     function cashTable(B) {
       if (B <= gcap) return;
@@ -270,7 +270,7 @@
     function naive(won) {
       if (!base) return 0;
       var b = won, P = 0;
-      REGULAR.slice().reverse().forEach(function (r) { var n = Math.floor(b / r[0]); P += n * r[1]; b -= n * r[0]; });
+      regular.slice().reverse().forEach(function (r) { var n = Math.floor(b / r[0]); P += n * r[1]; b -= n * r[0]; });
       return Math.floor((P + own) / base.price) * base.cron;
     }
     /* 10,000원 안에서 조금 보태면 상자를 하나 더 살 수 있는 가장 적은 금액 */
