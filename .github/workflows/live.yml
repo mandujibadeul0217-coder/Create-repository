@@ -1,5 +1,5 @@
 name: live
-# 유튜브 채널 생방송 여부 확인 → live.json (상태가 바뀔 때만 커밋)
+# 유튜브 채널 생방송 여부 확인 → live.json (상태가 바뀔 때만 커밋) + GA4 방문자 수 → stats.json
 # GitHub 예약 실행은 몇 시간씩 밀려서, 한 번 켜지면 약 5시간 50분 동안 10분마다 확인하고 끝날 때 다음 실행을 이어서 띄움
 on:
   schedule:
@@ -15,7 +15,18 @@ jobs:
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
-      - name: 방송 확인 (10분마다)
+      - name: 방문자 수 준비 (GA4 시크릿 있을 때만)
+        env:
+          GA_KEY: ${{ secrets.GA_KEY }}
+        run: |
+          if [ -n "$GA_KEY" ]; then
+            printf '%s' "$GA_KEY" > "$RUNNER_TEMP/ga.json"
+            echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/ga.json" >> $GITHUB_ENV
+            pip install -q google-analytics-data
+          else echo "GA_KEY 없음 → 방문자 수 건너뜀"; fi
+      - name: 방송·방문자 수 확인 (10분마다)
+        env:
+          GA_PROPERTY: ${{ secrets.GA_PROPERTY }}
         run: |
           git config user.name "excel-desert-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -40,6 +51,17 @@ jobs:
                 git commit -q -m "방송 상태: $live"
                 git pull -q --rebase origin main && git push -q origin HEAD:main || echo "푸시 실패 → 다음 회차"
               fi
+            fi
+            # [만두 12/26] 방문자 수 (GA4): 지금(최근 30분)·오늘·누적 → stats.json
+            if [ -n "$GOOGLE_APPLICATION_CREDENTIALS" ] && [ -n "$GA_PROPERTY" ]; then
+              if python3 .github/scripts/ga_stats.py "$RUNNER_TEMP/stats.json"; then
+                if ! cmp -s "$RUNNER_TEMP/stats.json" stats.json; then
+                  cp "$RUNNER_TEMP/stats.json" stats.json
+                  git add stats.json
+                  git commit -q -m "방문자 수"
+                  git pull -q --rebase origin main && git push -q origin HEAD:main || echo "푸시 실패 → 다음 회차"
+                fi
+              else echo "방문자 수 실패 → 다음 회차"; fi
             fi
             sleep 600
           done
