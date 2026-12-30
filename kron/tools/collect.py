@@ -106,6 +106,21 @@ def period_for(name, periods):
     return best[1]
 
 
+def split_parts(block):
+    """'기본상품·선택상품·증정상품' 줄을 기준으로 구성품을 나눔 → (줄 모음, 선택 개수, 중복 가능)"""
+    parts, key, pick, dup = {"기본": [], "증정": [], "선택": []}, "기본", 0, False
+    for r in block:
+        t = r.lstrip("◆").strip()
+        if re.match(r"^(기본|증정|선택)상품", t):
+            key = t[:2]
+            n = re.search(r"(\d+)종 선택", t)
+            pick = int(n[1]) if n else pick
+            dup = dup or "중복" in t
+        else:
+            parts[key].append(r)
+    return parts, pick, dup
+
+
 def parse(page, no, title):
     rows = lines_of(page)
     y, mo, d = re.search(r"(\d{4})\.(\d{2})\.(\d{2})", title).groups()
@@ -137,7 +152,7 @@ def parse(page, no, title):
         if m and i:
             name = rows[i - 1]
             badge = rows[i - 2] if i > 1 and BADGE.search(rows[i - 2]) else ""
-            j, block, price = i + 1, [], None
+            j, block, price, more = i + 1, [], None, False
             while j < len(rows) and j < i + 90 and not LIMIT.match(rows[j]):
                 r = rows[j]
                 if r == "판매가(Acoin)" and re.match(rf"^{NUM}$", rows[j + 1]):
@@ -151,21 +166,12 @@ def parse(page, no, title):
                 if b:
                     price = (None, to_int(b[1]), "펄", None)
                     break
-                if not r.startswith("판매가("):
+                more = more or bool(re.search(r"(?:주요 구성품|외형) 자세히 보기", r))  # 그 아래는 미리보기 설명
+                if not more and not r.startswith("판매가("):
                     block.append(r)
                 j += 1
             if price:
-                parts, key, pick = {"기본": [], "증정": [], "선택": []}, "기본", 0
-                dup = False
-                for r in block:
-                    t = r.lstrip("◆").strip()
-                    if re.match(r"^(기본|증정|선택)상품", t):
-                        key = t[:2]
-                        n = re.search(r"(\d+)종 선택", t)
-                        pick = int(n[1]) if n else pick
-                        dup = "중복" in t
-                    else:
-                        parts[key].append(r)
+                parts, pick, dup = split_parts(block)
                 item = {
                     "date": start, "no": no, "name": name, "section": section, "badge": badge,
                     "list": price[0], "price": price[1], "cur": price[2],
@@ -207,6 +213,23 @@ def parse(page, no, title):
             out.append({"date": start, "no": no, "name": rows[i - 1], "section": section, "badge": "",
                         "list": to_int(one[1]), "price": to_int(one[2]), "cur": "펄", "disc": int(one[4]),
                         "end": period_for(rows[i - 1], periods), "limit": one[3], "items": [[rows[i - 1], 1]], "bonus": []})
+        # '510 펄 → 459 펄' 줄 바로 위에 이름만 있는 표기 ('#가문당 1회 #25% 할인' 줄이 끼어 있기도 함)
+        cut = re.match(rf"^(?:\d+%\s*▼\s*)?{NUM} 펄 → {NUM} 펄$", x)
+        if cut and i > 1 and section:
+            tag = rows[i - 1] if rows[i - 1].startswith("#") else ""
+            name, once = rows[i - 2] if tag else rows[i - 1], re.search(r"#((?:가문|캐릭터|계정)당 \d+회)", tag)
+            old, now, block, j = to_int(cut[1]), to_int(cut[2]), [], i + 1
+            while once and j + 1 < len(rows) and rows[j] != "전 클래스" and not rows[j + 1].startswith("#"):
+                block.append(rows[j])
+                j += 1
+            parts, pick, dup = split_parts(block)
+            item = {"date": start, "no": no, "name": name, "section": section, "badge": "", "list": old, "price": now,
+                    "cur": "펄", "disc": round(100 * (1 - now / old)), "end": period_for(name, periods),
+                    "limit": once[1] if once else "", "items": items_of(parts["기본"]) or [[name, 1]],
+                    "bonus": items_of(parts["증정"])}
+            if parts["선택"]:
+                item["pick"], item["options"], item["dup"] = pick, items_of(parts["선택"]), dup
+            out.append(item)
         c = P_CAT.match(x)
         if c and section and not re.match(r"^[\d,]+ 펄", x):
             label = c[1] if "제외" not in c[1] else f"{rows[i - 1]} ({c[1]})"
