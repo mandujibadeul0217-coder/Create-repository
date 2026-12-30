@@ -196,7 +196,7 @@ function hadRows(pearl){
    +(rate?'<small class="dim"> If the '+rate+'% coupon is unused, add it to your coupons</small>':'')+'</span><span class="num">Bought</span><span class="num gain dim">'+(o.left?fmt(o.left)+' more available':'Left out')+'</span></li>'}).join("");
 }
 function step(t,s,rows){return rows?'<div class="step"><h3>'+t+'<small>'+s+'</small></h3><ul class="buy">'+rows+'</ul></div>':""}
-function couponText(o){return Object.keys(o.coupon||{}).map(function(r){return'<span class="tag">'+r+'% coupon</span>'}).join("")}
+function couponText(o){return Object.keys(o.coupon||{}).map(function(r){return'<span class="tag">'+r+'% coupon</span>'}).join("")+(o.cond?'<span class="tag">'+esc(o.cond)+'</span>':"")}
 function names(add){return add.map(function(i){return short(i.o.name)}).join(", ")}
 function advice(r,near,up){
  var m=sol.more(st.won,MAX),h="",tag=function(w){return near&&near.won===w?'<span class="tag">Best amount nearby</span>':''};

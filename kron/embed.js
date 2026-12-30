@@ -61,6 +61,7 @@ var BASE=((document.currentScript||{}).src||"https://mandujibadeul0217-coder.git
         out.push({
           name: p.name, price: p.price, list: p.list, disc: p.disc, cur: p.cur, end: p.end, no: p.no, date: p.date,
           limit: limit, limitText: p.limit, left: Math.max(0, limit - ((opt.bought || {})[p.name + "|" + p.date] || 0)),
+          cond: all.map(function (x) { return (values.unit[x[0]] || [])[2] || ""; }).filter(Boolean)[0] || "",
           cron: cron, pearls: pearlsOf(all), coupon: coupon, need: p.need || null, noCoupon: !!p.noCoupon, outfit: p.outfit || isOutfit(p),
           items: p.items, bonus: p.bonus, options: p.options, pick: p.pick
         });
@@ -343,7 +344,7 @@ function hadRows(pearl){
    +(rate?'<small class="dim"> 안 쓴 '+rate+'% 쿠폰은 가진 쿠폰에 입력</small>':'')+'</span><span class="num">이미 구매</span><span class="num gain dim">'+(o.left?fmt(o.left)+'회 더 가능':'계산에서 제외')+'</span></li>'}).join("");
 }
 function step(t,s,rows){return rows?'<div class="step"><h3>'+t+'<small>'+s+'</small></h3><ul class="buy">'+rows+'</ul></div>':""}
-function couponText(o){return Object.keys(o.coupon||{}).map(function(r){return'<span class="tag">'+r+'% 쿠폰</span>'}).join("")}
+function couponText(o){return Object.keys(o.coupon||{}).map(function(r){return'<span class="tag">'+r+'% 쿠폰</span>'}).join("")+(o.cond?'<span class="tag">'+esc(o.cond)+'</span>':"")}
 function names(add){return add.map(function(i){return i.o.regular?i.o.name:short(i.o.name)}).join(", ")}
 function advice(r,near,up){
  var m=sol.more(st.won,MAX),h="",tag=function(w){return near&&near.won===w?'<span class="tag">근처 추천 금액</span>':''};
