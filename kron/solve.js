@@ -59,7 +59,6 @@
         out.push({
           name: p.name, price: p.price, list: p.list, disc: p.disc, cur: p.cur, end: p.end, no: p.no, date: p.date,
           limit: limit, limitText: p.limit, left: Math.max(0, limit - ((opt.bought || {})[p.name + "|" + p.date] || 0)),
-          cond: all.map(function (x) { return (values.unit[x[0]] || [])[2] || ""; }).filter(Boolean)[0] || "",
           cron: cron, pearls: pearlsOf(all), coupon: coupon, need: p.need || null, noCoupon: !!p.noCoupon, outfit: p.outfit || isOutfit(p),
           items: p.items, bonus: p.bonus, options: p.options, pick: p.pick
         });
