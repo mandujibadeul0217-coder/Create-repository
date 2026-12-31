@@ -124,7 +124,7 @@ SWAPS = [
 BASIS = [
     "Items other than Cron Stones count as 0",
     "1 Cron Stone = 3 million silver",
-    "Random boxes use the average from the official probability tables (Transcended 4,470, Ultimate 2,055, Gilded Treasure Chest 851, Gleaming Starlight Bundle 691)",
+    "Random boxes use the average from the official probability tables (Transcended 4,470, Ultimate 2,055, Gilded Treasure Chest 851, Gleaming Starlight Bundle 710)",
     "Choose Your Premium Outfit Box = 993 Cron Stones (extraction)",
     "Awakened Gannicus's Mark = 100 Cron Stones",
     "Venecil/Karki: Steadyhand Bundle = 1,319 Cron Stones (official probability table)",
