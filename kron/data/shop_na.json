@@ -1,5 +1,376 @@
 {
  "notices": {
+  "11032": {
+   "title": "Pearl Shop Update - December 31, 2026",
+   "date": "2026-12-31",
+   "items": [
+    {
+     "date": "2026-12-31",
+     "no": 11032,
+     "name": "Combat Special Pass",
+     "list": null,
+     "price": 3000,
+     "cur": "펄",
+     "disc": null,
+     "end": "2027-01-21",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Combat Special Pass",
+       1
+      ]
+     ],
+     "bonus": []
+    },
+    {
+     "date": "2026-12-31",
+     "no": 11032,
+     "name": "[Adieu 2026] [2+6] Ultimate Premium Enhancement Box",
+     "list": null,
+     "price": 10260,
+     "cur": "펄",
+     "disc": null,
+     "end": "2027-01-14",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "궁극의 프리미엄 강화 상자",
+       2
+      ]
+     ],
+     "bonus": [
+      [
+       "궁극의 프리미엄 강화 상자",
+       6
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-31",
+     "no": 11032,
+     "name": "[Adieu 2026] [20+26] Blacksmith's Workshop Box",
+     "list": null,
+     "price": 9300,
+     "cur": "펄",
+     "disc": null,
+     "end": "2027-01-14",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "대장장이의 공방 상자",
+       20
+      ]
+     ],
+     "bonus": [
+      [
+       "대장장이의 공방 상자",
+       26
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-31",
+     "no": 11032,
+     "name": "[Adieu 2026] [20+26] Gilded Treasure Chest",
+     "list": null,
+     "price": 16000,
+     "cur": "펄",
+     "disc": null,
+     "end": "2027-01-14",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "황금빛 보화 상자",
+       20
+      ]
+     ],
+     "bonus": [
+      [
+       "황금빛 보화 상자",
+       26
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-31",
+     "no": 11032,
+     "name": "[Adieu 2026] [2+6] Choose Your Premium Outfit Box",
+     "list": null,
+     "price": 6800,
+     "cur": "펄",
+     "disc": null,
+     "end": "2027-01-14",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "[이벤트] 프리미엄 의상 선택 상자",
+       2
+      ]
+     ],
+     "bonus": [
+      [
+       "[이벤트] 프리미엄 의상 선택 상자",
+       6
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-31",
+     "no": 11032,
+     "name": "[Adieu 2026] [2+6] Sweet Premium Enhancement Box",
+     "list": null,
+     "price": 3420,
+     "cur": "펄",
+     "disc": null,
+     "end": "2027-01-14",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "달콤한 프리미엄 강화 상자",
+       2
+      ]
+     ],
+     "bonus": [
+      [
+       "달콤한 프리미엄 강화 상자",
+       6
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-31",
+     "no": 11032,
+     "name": "[Adieu 2026] [2+6] Rare Cron Stone Bundle",
+     "list": null,
+     "price": 1518,
+     "cur": "펄",
+     "disc": null,
+     "end": "2027-01-14",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "진귀한 크론석 꾸러미",
+       2
+      ]
+     ],
+     "bonus": [
+      [
+       "진귀한 크론석 꾸러미",
+       6
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-31",
+     "no": 11032,
+     "name": "[Adieu 2026] [2+6] Gleaming Starlight Bundle",
+     "list": null,
+     "price": 1880,
+     "cur": "펄",
+     "disc": null,
+     "end": "2027-01-14",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "눈부신 별빛 꾸러미(북미)",
+       2
+      ]
+     ],
+     "bonus": [
+      [
+       "눈부신 별빛 꾸러미(북미)",
+       6
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-31",
+     "no": 11032,
+     "name": "[Adieu 2026] [2+6] Item Brand Spell Stone",
+     "list": null,
+     "price": 800,
+     "cur": "펄",
+     "disc": null,
+     "end": "2027-01-14",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "Item Brand Spell Stone",
+       2
+      ]
+     ],
+     "bonus": [
+      [
+       "Item Brand Spell Stone",
+       6
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-31",
+     "no": 11032,
+     "name": "[Adieu 2026] [2+6] Choose Your Skill Change Coupon Box",
+     "list": null,
+     "price": 500,
+     "cur": "펄",
+     "disc": null,
+     "end": "2027-01-14",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "[Event] Choose Your Skill Change Coupon Box",
+       2
+      ]
+     ],
+     "bonus": [
+      [
+       "[Event] Choose Your Skill Change Coupon Box",
+       6
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-31",
+     "no": 11032,
+     "name": "Choose Your Outfit Pack for 2026",
+     "list": 4400,
+     "price": 3080,
+     "cur": "펄",
+     "disc": 30,
+     "end": "2027-01-14",
+     "limit": "가문당 2회",
+     "items": [],
+     "bonus": [],
+     "pick": 2,
+     "options": [
+      [
+       "Quiet Elegance Outfit Box",
+       1
+      ],
+      [
+       "Dark Prince Outfit Box",
+       1
+      ],
+      [
+       "Black Horizon Outfit Box",
+       1
+      ],
+      [
+       "Caelina Outfit Box",
+       1
+      ],
+      [
+       "Choose Your Rookies Outfit Box",
+       1
+      ],
+      [
+       "Cerulean Night Outfit Box",
+       1
+      ],
+      [
+       "Venatrix Outfit Box",
+       1
+      ],
+      [
+       "Clocked In Outfit Box",
+       1
+      ],
+      [
+       "Checkmate: Queen Outfit Box",
+       1
+      ],
+      [
+       "Neidr Outfit Box",
+       1
+      ]
+     ],
+     "dup": true,
+     "outfit": true
+    },
+    {
+     "date": "2026-12-31",
+     "no": 11032,
+     "name": "Full Spotlight Pack",
+     "list": 9210,
+     "price": 6907,
+     "cur": "펄",
+     "disc": 25,
+     "end": "2027-01-14",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "My Very Own Spotlight Outfit Box",
+       3
+      ],
+      [
+       "Spotlight Earset Mic Box",
+       3
+      ]
+     ],
+     "bonus": [
+      [
+       "[Manor] Spotlight Stage",
+       1
+      ],
+      [
+       "Choose Your Spotlight Title Box",
+       3
+      ]
+     ],
+     "pick": 3,
+     "options": [
+      [
+       "[Dance] Spotlight",
+       1
+      ],
+      [
+       "[Dance] Spotlight (Performance)",
+       1
+      ]
+     ],
+     "dup": true
+    },
+    {
+     "date": "2026-12-31",
+     "no": 11032,
+     "name": "Spotlight Pack",
+     "list": 3070,
+     "price": 2609,
+     "cur": "펄",
+     "disc": 15,
+     "end": "2027-01-14",
+     "limit": "가문당 1회",
+     "items": [
+      [
+       "My Very Own Spotlight Outfit Box",
+       1
+      ],
+      [
+       "Spotlight Earset Mic Box",
+       1
+      ]
+     ],
+     "bonus": [
+      [
+       "Choose Your Spotlight Title Box",
+       1
+      ]
+     ],
+     "pick": 1,
+     "options": [
+      [
+       "[Dance] Spotlight",
+       1
+      ],
+      [
+       "[Dance] Spotlight (Performance)",
+       1
+      ]
+     ],
+     "dup": false
+    }
+   ]
+  },
   "11004": {
    "title": "Pearl Shop Update - December 24, 2026",
    "date": "2026-12-24",
@@ -3034,7 +3405,8 @@
   "크론석의 축복(15일)": "Blessing of Cron Stones (15 Days)",
   "크론석의 축복(7일)": "Blessing of Cron Stones (7 Days)",
   "대장장이의 공방 상자": "Blacksmith's Workshop Box",
-  "할인 10% 쿠폰": "10% Discount Coupon"
+  "할인 10% 쿠폰": "10% Discount Coupon",
+  "눈부신 별빛 꾸러미(북미)": "Gleaming Starlight Bundle"
  },
  "regular": [
   [
@@ -3058,5 +3430,5 @@
    23400
   ]
  ],
- "updated": "2026-12-24 20:35"
+ "updated": "2026-12-31 20:45"
 }
